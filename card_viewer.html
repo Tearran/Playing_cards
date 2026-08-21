@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Card Display</title>
+
+        <style>
+                body {
+                        margin: 0;
+                        padding: 30px;
+                        font-family: Arial, sans-serif;
+                        background: #222;
+                }
+
+                #cardContainer {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 20px;
+                        justify-content: center;
+                }
+
+
+                /* CARD */
+
+                .card {
+                        width: 250px;
+                        height: 350px;
+
+                        box-sizing: border-box;
+
+                        background: white;
+
+                        border: 4px solid #111;
+                        border-radius: 14px;
+
+                        padding: 12px;
+
+                        position: relative;
+
+                        display: flex;
+                        flex-direction: column;
+
+                        overflow: hidden;
+                }
+
+
+                /* SUITE ICON */
+
+                .suite-icons {
+                        position: absolute;
+
+                        top: 10px;
+                        left: 10px;
+
+                        display: flex;
+                        gap: 5px;
+                }
+
+                .suite-icon {
+                        display: none;
+
+                        width: 30px;
+                        height: 30px;
+
+                        border: 1px solid #222;
+                        border-radius: 50%;
+
+                        align-items: center;
+                        justify-content: center;
+
+                        font-size: 12px;
+                        font-weight: bold;
+                }
+
+                .suite-icon.inline {
+                        display: flex;
+                }
+
+
+                /* RANK */
+
+                .rank {
+                        position: absolute;
+
+                        top: 10px;
+                        right: 12px;
+
+                        font-size: 24px;
+                        font-weight: bold;
+                }
+
+
+                /* NAME */
+
+                .card-name {
+                        margin-top: 45px;
+
+                        text-align: center;
+                }
+
+                .primary-name {
+                        font-size: 20px;
+                        font-weight: bold;
+                }
+
+                .secondary-name {
+                        font-size: 12px;
+                        font-style: italic;
+                }
+
+
+                /* FACTS */
+
+                .facts {
+                        flex: 1;
+
+                        margin-top: 10px;
+
+                        font-size: 11px;
+
+                        overflow: hidden;
+                }
+
+                .fact {
+                        margin-bottom: 4px;
+                }
+
+
+                /* FOOTER */
+
+                .card-footer {
+                        border-top: 1px solid #999;
+
+                        padding-top: 5px;
+
+                        font-size: 9px;
+
+                        display: flex;
+                        justify-content: space-between;
+                }
+        </style>
+</head>
+
+
+<body>
+
+
+        <h1 style="color:white; text-align:center;">
+                Card Collection
+        </h1>
+
+
+        <div id="cardContainer"></div>
+
+
+
+        <script>
+
+
+                /*
+                 * Load the JSON
+                 */
+
+                fetch("cards.json")
+
+                        .then(response => {
+
+                                if (!response.ok) {
+                                        throw new Error(
+                                                "Could not load cards.json"
+                                        );
+                                }
+
+                                return response.json();
+
+                        })
+
+                        .then(cards => {
+
+                                displayCards(cards);
+
+                        })
+
+                        .catch(error => {
+
+                                console.error(error);
+
+                                document.getElementById(
+                                        "cardContainer"
+                                ).innerHTML =
+                                        "<p style='color:white;'>Unable to load cards.json</p>";
+
+                        });
+
+
+
+                /*
+                 * Display cards
+                 */
+
+                function displayCards(cards) {
+
+                        const container =
+                                document.getElementById("cardContainer");
+
+
+                        container.innerHTML = "";
+
+
+                        cards.forEach(card => {
+
+                                const cardElement =
+                                        document.createElement("div");
+
+                                cardElement.className = "card";
+
+
+                                /*
+                                 * Suite icons
+                                 */
+
+                                const suiteIcons = `
+
+            <div class="suite-icons">
+
+                <div
+                    class="suite-icon ${card.organisms}"
+                >
+                    O
+                </div>
+
+                <div
+                    class="suite-icon ${card.dynamics}"
+                >
+                    D
+                </div>
+
+                <div
+                    class="suite-icon ${card.foundations}"
+                >
+                    F
+                </div>
+
+                <div
+                    class="suite-icon ${card.resources}"
+                >
+                    R
+                </div>
+
+            </div>
+        `;
+
+
+                                /*
+                                 * Facts
+                                 */
+
+                                let factsHTML = "";
+
+
+                                for (let i = 1; i <= 10; i++) {
+
+                                        const fact =
+                                                card[`card_facts${i}`];
+
+
+                                        if (fact && fact.trim() !== "") {
+
+                                                factsHTML += `
+                    <div class="fact">
+                        ${escapeHTML(fact)}
+                    </div>
+                `;
+
+                                        }
+
+                                }
+
+
+                                /*
+                                 * Build card
+                                 */
+
+                                cardElement.innerHTML = `
+
+            ${suiteIcons}
+
+
+            <div class="rank">
+                ${escapeHTML(card.card_rank || "")}
+            </div>
+
+
+            <div class="card-name">
+
+                <div class="primary-name">
+                    ${escapeHTML(
+                                        card.card_primary_name || ""
+                                )}
+                </div>
+
+                <div class="secondary-name">
+                    ${escapeHTML(
+                                        card.card_secondary_name || ""
+                                )}
+                </div>
+
+            </div>
+
+
+            <div class="facts">
+
+                ${factsHTML}
+
+            </div>
+
+
+            <div class="card-footer">
+
+                <span>
+                    ${escapeHTML(
+                                        card.card_expantion || ""
+                                )}
+                </span>
+
+                <span>
+                    ${escapeHTML(
+                                        card.card_artist_name || ""
+                                )}
+                </span>
+
+            </div>
+
+        `;
+
+
+                                container.appendChild(cardElement);
+
+                        });
+
+                }
+
+
+
+                /*
+                 * Protect displayed JSON text
+                 * from being interpreted as HTML
+                 */
+
+                function escapeHTML(value) {
+
+                        return String(value)
+
+                                .replace(/&/g, "&amp;")
+                                .replace(/</g, "&lt;")
+                                .replace(/>/g, "&gt;")
+                                .replace(/"/g, "&quot;")
+                                .replace(/'/g, "&#039;");
+
+                }
+
+        </script>
+
+
+</body>
+
+</html>
