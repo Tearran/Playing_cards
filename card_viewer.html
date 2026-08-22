@@ -668,9 +668,16 @@
                                                         );
 
 
+                                        const resolvedHref =
+                                                new URL(
+                                                        cardIllustration,
+                                                        document.baseURI
+                                                ).href;
+
+
                                         svgImage.setAttribute(
                                                 "href",
-                                                cardIllustration
+                                                resolvedHref
                                         );
 
                                         svgImage.setAttribute(
