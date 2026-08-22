@@ -644,6 +644,71 @@
                         }
 
 
+                        const cardIllustration =
+                                card.card_illustration;
+
+
+                        if (cardIllustration) {
+
+                                const artworkArea =
+                                        finalSVG
+                                                .querySelector(
+                                                        "#card_art"
+                                                );
+
+
+                                if (artworkArea) {
+
+                                        const svgImage =
+                                                finalSVG
+                                                        .ownerDocument
+                                                        .createElementNS(
+                                                                "http://www.w3.org/2000/svg",
+                                                                "image"
+                                                        );
+
+
+                                        svgImage.setAttribute(
+                                                "href",
+                                                cardIllustration
+                                        );
+
+                                        svgImage.setAttribute(
+                                                "x",
+                                                artworkArea
+                                                        .getAttribute("x") || ""
+                                        );
+
+                                        svgImage.setAttribute(
+                                                "y",
+                                                artworkArea
+                                                        .getAttribute("y") || ""
+                                        );
+
+                                        svgImage.setAttribute(
+                                                "width",
+                                                artworkArea
+                                                        .getAttribute("width") || ""
+                                        );
+
+                                        svgImage.setAttribute(
+                                                "height",
+                                                artworkArea
+                                                        .getAttribute("height") || ""
+                                        );
+
+
+                                        artworkArea
+                                                .insertAdjacentElement(
+                                                        "afterend",
+                                                        svgImage
+                                                );
+
+                                }
+
+                        }
+
+
                         return finalSVG;
 
                 }
