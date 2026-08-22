@@ -4,17 +4,14 @@
 <head>
 
         <meta charset="UTF-8">
-
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <title>Into the Wild - Card Editor</title>
-
 
         <style>
                 * {
                         box-sizing: border-box;
                 }
-
 
                 body {
                         font-family: Arial, sans-serif;
@@ -24,20 +21,10 @@
                         color: #222;
                 }
 
-
-                /*
-         * Main application
-         */
-
                 #app {
                         max-width: 1000px;
                         margin: auto;
                 }
-
-
-                /*
-         * Header
-         */
 
                 .header {
                         background: white;
@@ -47,15 +34,13 @@
                         margin-bottom: 15px;
                 }
 
-
                 .header h1 {
-                        margin: 0 0 15px 0;
+                        margin: 0 0 10px 0;
                 }
 
-
-                /*
-         * Navigation
-         */
+                /* =========================================================
+           NAVIGATION
+        ========================================================= */
 
                 .navigation {
                         background: white;
@@ -65,7 +50,6 @@
                         margin-bottom: 15px;
                 }
 
-
                 .nav-main {
                         display: flex;
                         align-items: center;
@@ -74,22 +58,15 @@
                         margin-bottom: 15px;
                 }
 
-
                 .nav-main button {
                         min-width: 100px;
                 }
-
 
                 #cardPosition {
                         font-weight: bold;
                         min-width: 120px;
                         text-align: center;
                 }
-
-
-                /*
-         * Card number buttons
-         */
 
                 #cardNavigation {
                         display: flex;
@@ -98,61 +75,47 @@
                         justify-content: center;
                 }
 
-
                 .card-nav-button {
                         width: 48px;
                         min-height: 36px;
                         padding: 4px;
                         margin: 0;
                         font-size: 11px;
-                        overflow: hidden;
                 }
-
 
                 .card-nav-button.active {
                         font-weight: bold;
                         outline: 3px solid #333;
                 }
 
-
                 .card-nav-button.complete {
                         background: #d9f2d9;
                 }
 
-
-                /*
-         * Editor
-         */
+                /* =========================================================
+           EDITOR
+        ========================================================= */
 
                 #editor {
                         background: white;
                         border: 1px solid #ccc;
                         border-radius: 8px;
                         padding: 20px;
-                        min-height: 500px;
                 }
-
 
                 #editor h2 {
                         margin-top: 0;
                 }
 
-
-                /*
-         * Form fields
-         */
-
                 .field {
                         margin-bottom: 15px;
                 }
-
 
                 label {
                         display: block;
                         font-weight: bold;
                         margin-bottom: 5px;
                 }
-
 
                 input,
                 select,
@@ -163,16 +126,10 @@
                         font-size: 14px;
                 }
 
-
                 textarea {
                         min-height: 120px;
                         resize: vertical;
                 }
-
-
-                /*
-         * Two-column fields
-         */
 
                 .two-column {
                         display: grid;
@@ -180,54 +137,47 @@
                         gap: 15px;
                 }
 
+                /* =========================================================
+           TEXT SECTIONS
+        ========================================================= */
 
-                /*
-         * Paragraph helper
-         */
-
-                .paragraph-helper {
-                        background: #f7f7f7;
+                .text-section {
                         border: 1px solid #ccc;
-                        border-radius: 6px;
+                        border-radius: 7px;
                         padding: 15px;
                         margin: 20px 0;
+                        background: #fafafa;
                 }
 
-
-                .paragraph-helper h3 {
+                .text-section h3 {
                         margin-top: 0;
                 }
 
-
-                .paragraph-help {
+                .section-description {
                         font-size: 13px;
                         color: #666;
                         margin-bottom: 10px;
                 }
 
-
                 .wrap-status {
                         font-size: 13px;
                         color: #555;
                         margin-top: 8px;
+                        margin-bottom: 10px;
                 }
 
+                /* =========================================================
+           FACT / ABILITY LINES
+        ========================================================= */
 
-                /*
-         * Facts
-         */
-
-                .facts-header {
-                        display: flex;
-                        justify-content: space-between;
-                        align-items: center;
-                }
-
-
-                .fact-field {
+                .line-field {
                         margin-bottom: 12px;
                 }
 
+                .line-label {
+                        font-weight: bold;
+                        margin-bottom: 4px;
+                }
 
                 .char-count {
                         font-size: 12px;
@@ -236,21 +186,14 @@
                         margin-top: 3px;
                 }
 
-
                 .char-count.limit {
                         color: #c00;
                         font-weight: bold;
                 }
 
-
-                .card-fact.wrapped {
-                        background: #f7fff7;
-                }
-
-
-                /*
-         * Buttons
-         */
+                /* =========================================================
+           BUTTONS
+        ========================================================= */
 
                 button {
                         padding: 10px 18px;
@@ -261,25 +204,33 @@
                         cursor: pointer;
                 }
 
-
                 button:hover {
                         background: #e5e5e5;
                 }
 
-
-                .danger {
-                        background: #f8dddd;
-                }
-
-
-                .primary {
+                button.primary {
                         background: #dcecff;
                 }
 
+                /* =========================================================
+           FILE CONTROLS
+        ========================================================= */
 
-                /*
-         * Bottom controls
-         */
+                .file-controls {
+                        background: white;
+                        border: 1px solid #ccc;
+                        border-radius: 8px;
+                        padding: 15px;
+                        margin-bottom: 15px;
+                }
+
+                .file-controls input[type="file"] {
+                        padding: 5px;
+                }
+
+                /* =========================================================
+           BOTTOM CONTROLS
+        ========================================================= */
 
                 .bottom-controls {
                         background: white;
@@ -290,15 +241,13 @@
                         text-align: center;
                 }
 
-
-                /*
-         * JSON output
-         */
+                /* =========================================================
+           JSON
+        ========================================================= */
 
                 #jsonSection {
                         margin-top: 15px;
                 }
-
 
                 #jsonOutput {
                         width: 100%;
@@ -311,10 +260,9 @@
                         font-family: monospace;
                 }
 
-
-                /*
-         * Responsive
-         */
+                /* =========================================================
+           MOBILE
+        ========================================================= */
 
                 @media (max-width: 650px) {
 
@@ -322,21 +270,17 @@
                                 padding: 10px;
                         }
 
-
                         .two-column {
                                 grid-template-columns: 1fr;
                         }
-
 
                         .nav-main {
                                 gap: 5px;
                         }
 
-
                         .nav-main button {
                                 min-width: 80px;
                         }
-
 
                         .card-nav-button {
                                 width: 40px;
@@ -354,7 +298,9 @@
         <div id="app">
 
 
-                <!-- HEADER -->
+                <!-- =========================================================
+         HEADER
+    ========================================================= -->
 
                 <div class="header">
 
@@ -367,11 +313,41 @@
                 </div>
 
 
+                <!-- =========================================================
+         LOAD JSON
+    ========================================================= -->
 
-                <!-- NAVIGATION -->
+                <div class="file-controls">
+
+                        <strong>
+                                Load Card Deck
+                        </strong>
+
+                        <br>
+
+                        <button type="button" id="loadDefaultJson">
+                                Load cards.json
+                        </button>
+
+
+                        <label for="jsonFile" style="margin-top:10px;">
+                                Or load JSON file:
+                        </label>
+
+
+                        <input type="file" id="jsonFile" accept=".json,application/json">
+
+
+                        <div id="loadStatus" style="margin-top:10px;"></div>
+
+                </div>
+
+
+                <!-- =========================================================
+         CARD NAVIGATION
+    ========================================================= -->
 
                 <div class="navigation">
-
 
                         <div class="nav-main">
 
@@ -397,14 +373,16 @@
                 </div>
 
 
-
-                <!-- CURRENT CARD -->
+                <!-- =========================================================
+         EDITOR
+    ========================================================= -->
 
                 <div id="editor"></div>
 
 
-
-                <!-- BOTTOM CONTROLS -->
+                <!-- =========================================================
+         JSON CONTROLS
+    ========================================================= -->
 
                 <div class="bottom-controls">
 
@@ -417,15 +395,19 @@
                                 Copy JSON
                         </button>
 
+
+                        <button type="button" id="downloadJson">
+                                Download JSON
+                        </button>
+
                 </div>
 
 
-
-                <!-- JSON -->
-
                 <div id="jsonSection" style="display:none;">
 
-                        <h2>JSON Output</h2>
+                        <h2>
+                                JSON Output
+                        </h2>
 
                         <pre id="jsonOutput"></pre>
 
@@ -435,47 +417,69 @@
         </div>
 
 
-
         <script>
 
 
-                /*
-                 * SETTINGS
-                 */
+                /* =========================================================
+                   SETTINGS
+                ========================================================= */
 
                 const TOTAL_CARDS = 52;
 
-                const MAX_FACTS = 10;
+                const MAX_LINES = 5;
 
-                const MAX_FACT_CHARS = 38;
-
+                const MAX_CHARS = 38;
 
 
                 /*
-                 * Current card
-                 *
-                 * Zero-based index.
+                 * Only these four suite values are allowed.
+                 */
+
+                const VALID_SUITES = [
+                        "organisms",
+                        "dynamics",
+                        "foundations",
+                        "resources"
+                ];
+
+
+                /*
+                 * Current card.
                  */
 
                 let currentCard = 0;
 
 
-
                 /*
-                 * Create empty card data
+                 * Card collection.
                  */
+
+                let cards = [];
+
+
+                /* =========================================================
+                   CREATE EMPTY CARD
+                ========================================================= */
 
                 function createEmptyCard() {
 
                         const card = {
 
-                                organisms: "none",
+                                /*
+                                 * One suite value.
+                                 */
 
-                                dynamics: "none",
+                                suite: "",
 
-                                foundations: "none",
 
-                                resources: "none",
+                                /*
+                                 * Illustration path.
+                                 *
+                                 * This is intentionally just a text path.
+                                 */
+
+                                card_illustration: "",
+
 
                                 card_rank: "",
 
@@ -489,18 +493,27 @@
 
                                 card_expantion: "",
 
-                                card_artist_name: ""
+                                card_artist_name: "",
+
+
+                                /*
+                                 * Paragraph storage.
+                                 */
+
+                                fact_paragraph: "",
+
+                                abilities_paragraph: ""
 
                         };
 
 
                         /*
-                         * Facts 1-10
+                         * Facts 1-5.
                          */
 
                         for (
                                 let i = 1;
-                                i <= MAX_FACTS;
+                                i <= 5;
                                 i++
                         ) {
 
@@ -512,10 +525,23 @@
 
 
                         /*
-                         * Paragraph helper text
+                         * Abilities 1-5.
+                         *
+                         * "abiliies" is intentionally preserved
+                         * to match your existing JSON/SVG naming.
                          */
 
-                        card.fact_paragraph = "";
+                        for (
+                                let i = 1;
+                                i <= 5;
+                                i++
+                        ) {
+
+                                card[
+                                        `card_abiliies${i}`
+                                ] = "";
+
+                        }
 
 
                         return card;
@@ -523,31 +549,378 @@
                 }
 
 
+                /* =========================================================
+                   CREATE 52 EMPTY CARDS
+                ========================================================= */
 
-                /*
-                 * Create all 52 cards
-                 */
+                function createEmptyDeck() {
 
-                const cards = [];
+                        cards = [];
 
 
-                for (
-                        let i = 0;
-                        i < TOTAL_CARDS;
-                        i++
-                ) {
+                        for (
+                                let i = 0;
+                                i < TOTAL_CARDS;
+                                i++
+                        ) {
 
-                        cards.push(
-                                createEmptyCard()
-                        );
+                                cards.push(
+                                        createEmptyCard()
+                                );
+
+                        }
 
                 }
 
 
+                /* =========================================================
+                   NORMALIZE LOADED CARD
+                ========================================================= */
 
-                /*
-                 * Render navigation buttons
-                 */
+                function normalizeCard(source) {
+
+                        const card =
+                                createEmptyCard();
+
+
+                        if (
+                                !source ||
+                                typeof source !== "object"
+                        ) {
+
+                                return card;
+
+                        }
+
+
+                        /*
+                         * Suite.
+                         */
+
+                        if (
+                                VALID_SUITES.includes(
+                                        source.suite
+                                )
+                        ) {
+
+                                card.suite =
+                                        source.suite;
+
+                        }
+
+
+                        /*
+                         * Illustration path.
+                         *
+                         * Accept the new name.
+                         */
+
+                        card.card_illustration =
+                                source.card_illustration ||
+                                "";
+
+
+                        /*
+                         * Main information.
+                         */
+
+                        card.card_rank =
+                                source.card_rank ||
+                                "";
+
+                        card.card_rairity =
+                                source.card_rairity ||
+                                "";
+
+                        card.card_year =
+                                source.card_year ||
+                                source.year ||
+                                "";
+
+                        card.card_primary_name =
+                                source.card_primary_name ||
+                                "";
+
+                        card.card_secondary_name =
+                                source.card_secondary_name ||
+                                "";
+
+                        card.card_expantion =
+                                source.card_expantion ||
+                                "";
+
+                        card.card_artist_name =
+                                source.card_artist_name ||
+                                "";
+
+
+                        /*
+                         * Paragraphs.
+                         */
+
+                        card.fact_paragraph =
+                                source.fact_paragraph ||
+                                "";
+
+                        card.abilities_paragraph =
+                                source.abilities_paragraph ||
+                                "";
+
+
+                        /*
+                         * Facts 1-5.
+                         */
+
+                        for (
+                                let i = 1;
+                                i <= 5;
+                                i++
+                        ) {
+
+                                card[
+                                        `card_facts${i}`
+                                ] =
+                                        source[
+                                        `card_facts${i}`
+                                        ] || "";
+
+                        }
+
+
+                        /*
+                         * Abilities 1-5.
+                         */
+
+                        for (
+                                let i = 1;
+                                i <= 5;
+                                i++
+                        ) {
+
+                                card[
+                                        `card_abiliies${i}`
+                                ] =
+                                        source[
+                                        `card_abiliies${i}`
+                                        ] || "";
+
+                        }
+
+
+                        return card;
+
+                }
+
+
+                /* =========================================================
+                   LOAD DECK
+                ========================================================= */
+
+                function loadDeck(data) {
+
+                        let loadedCards;
+
+
+                        /*
+                         * Accept either:
+                         *
+                         * [
+                         *     {...},
+                         *     {...}
+                         * ]
+                         *
+                         * OR:
+                         *
+                         * {
+                         *     "cards": [...]
+                         * }
+                         */
+
+                        if (
+                                Array.isArray(data)
+                        ) {
+
+                                loadedCards =
+                                        data;
+
+                        }
+                        else if (
+                                data &&
+                                Array.isArray(data.cards)
+                        ) {
+
+                                loadedCards =
+                                        data.cards;
+
+                        }
+                        else {
+
+                                throw new Error(
+                                        "JSON must contain a card array."
+                                );
+
+                        }
+
+
+                        /*
+                         * Start with 52 slots.
+                         */
+
+                        createEmptyDeck();
+
+
+                        /*
+                         * Load cards into slots.
+                         */
+
+                        loadedCards.forEach(
+                                (source, index) => {
+
+                                        if (
+                                                index < TOTAL_CARDS
+                                        ) {
+
+                                                cards[index] =
+                                                        normalizeCard(
+                                                                source
+                                                        );
+
+                                        }
+
+                                }
+                        );
+
+
+                        currentCard = 0;
+
+
+                        renderEditor();
+
+                        renderNavigation();
+
+
+                        document.getElementById(
+                                "loadStatus"
+                        ).textContent =
+                                `Loaded ${loadedCards.length} card(s). ` +
+                                `Editor contains ${TOTAL_CARDS} card slots.`;
+
+                }
+
+
+                /* =========================================================
+                   LOAD cards.json BUTTON
+                ========================================================= */
+
+                document.getElementById(
+                        "loadDefaultJson"
+                ).addEventListener(
+                        "click",
+                        async function () {
+
+                                try {
+
+                                        const response =
+                                                await fetch(
+                                                        "cards.json",
+                                                        {
+                                                                cache: "no-store"
+                                                        }
+                                                );
+
+
+                                        if (!response.ok) {
+
+                                                throw new Error(
+                                                        `Unable to load cards.json (${response.status})`
+                                                );
+
+                                        }
+
+
+                                        const data =
+                                                await response.json();
+
+
+                                        loadDeck(data);
+
+
+                                }
+                                catch (error) {
+
+                                        document.getElementById(
+                                                "loadStatus"
+                                        ).textContent =
+                                                error.message;
+
+                                        console.error(error);
+
+                                }
+
+                        }
+                );
+
+
+                /* =========================================================
+                   LOAD USER JSON FILE
+                ========================================================= */
+
+                document.getElementById(
+                        "jsonFile"
+                ).addEventListener(
+                        "change",
+                        function (event) {
+
+                                const file =
+                                        event.target.files[0];
+
+
+                                if (!file) {
+                                        return;
+                                }
+
+
+                                const reader =
+                                        new FileReader();
+
+
+                                reader.onload =
+                                        function () {
+
+                                                try {
+
+                                                        const data =
+                                                                JSON.parse(
+                                                                        reader.result
+                                                                );
+
+
+                                                        loadDeck(data);
+
+                                                }
+                                                catch (error) {
+
+                                                        document.getElementById(
+                                                                "loadStatus"
+                                                        ).textContent =
+                                                                `Unable to read JSON: ${error.message}`;
+
+                                                        console.error(error);
+
+                                                }
+
+                                        };
+
+
+                                reader.readAsText(file);
+
+                        }
+                );
+
+
+                /* =========================================================
+                   RENDER NAVIGATION
+                ========================================================= */
 
                 function renderNavigation() {
 
@@ -577,16 +950,12 @@
                                                 "card-nav-button";
 
 
-                                        /*
-                                         * Show card number.
-                                         */
-
                                         button.textContent =
                                                 String(index + 1);
 
 
                                         /*
-                                         * Active card
+                                         * Current card.
                                          */
 
                                         if (
@@ -601,8 +970,8 @@
 
 
                                         /*
-                                         * Mark cards that have
-                                         * a primary name.
+                                         * Consider card complete
+                                         * when it has a name.
                                          */
 
                                         if (
@@ -626,8 +995,10 @@
 
                                                         saveCurrentCard();
 
+
                                                         currentCard =
                                                                 index;
+
 
                                                         renderEditor();
 
@@ -653,10 +1024,9 @@
                 }
 
 
-
-                /*
-                 * Render current card editor
-                 */
+                /* =========================================================
+                   RENDER EDITOR
+                ========================================================= */
 
                 function renderEditor() {
 
@@ -677,47 +1047,33 @@
         </h2>
 
 
-
         <!-- SUITE -->
 
         <div class="field">
 
-            <label for="suiteDisplay">
-                Suite Display
+            <label>
+                Suite
             </label>
 
+            <select id="cardSuite">
 
-            <select
-                id="suiteDisplay"
-            >
-
-                <option
-                    value=""
-                >
-                    None
+                <option value="">
+                    Select Suite
                 </option>
 
-                <option
-                    value="organisms"
-                >
+                <option value="organisms">
                     Organisms
                 </option>
 
-                <option
-                    value="dynamics"
-                >
+                <option value="dynamics">
                     Dynamics
                 </option>
 
-                <option
-                    value="foundations"
-                >
+                <option value="foundations">
                     Foundations
                 </option>
 
-                <option
-                    value="resources"
-                >
+                <option value="resources">
                     Resources
                 </option>
 
@@ -726,30 +1082,49 @@
         </div>
 
 
+        <!-- ILLUSTRATION -->
 
-        <!-- RANK / RARITY / YEAR -->
+        <div class="field">
+
+            <label>
+                Illustration Path
+            </label>
+
+            <input
+                type="text"
+                id="cardIllustration"
+                placeholder="artwork/example.svg"
+                value="${escapeHTML(card.card_illustration)}"
+            >
+
+            <div class="section-description">
+
+                Enter the path to the illustration.
+                The file location does not need to be
+                decided yet.
+
+            </div>
+
+        </div>
+
+
+        <!-- RANK / RARITY -->
 
         <div class="two-column">
 
-
             <div class="field">
 
-                <label for="cardRank">
+                <label>
                     Rank
                 </label>
 
-
-                <select
-                    id="cardRank"
-                >
+                <select id="cardRank">
 
                     <option value="">
                         Select Rank
                     </option>
 
-                    <option value="A">
-                        A
-                    </option>
+                    <option value="A">A</option>
 
                     <option value="2">2</option>
                     <option value="3">3</option>
@@ -761,34 +1136,22 @@
                     <option value="9">9</option>
                     <option value="10">10</option>
 
-                    <option value="J">
-                        J
-                    </option>
-
-                    <option value="Q">
-                        Q
-                    </option>
-
-                    <option value="K">
-                        K
-                    </option>
+                    <option value="J">J</option>
+                    <option value="Q">Q</option>
+                    <option value="K">K</option>
 
                 </select>
 
             </div>
 
 
-
             <div class="field">
 
-                <label for="cardRarity">
+                <label>
                     Rarity
                 </label>
 
-
-                <select
-                    id="cardRarity"
-                >
+                <select id="cardRarity">
 
                     <option value="">
                         Select Rarity
@@ -814,17 +1177,16 @@
 
             </div>
 
-
         </div>
 
 
+        <!-- YEAR -->
 
         <div class="field">
 
-            <label for="cardYear">
+            <label>
                 Year
             </label>
-
 
             <input
                 type="text"
@@ -833,7 +1195,6 @@
             >
 
         </div>
-
 
 
         <!-- NAMES -->
@@ -845,15 +1206,13 @@
 
         <div class="field">
 
-            <label for="primaryName">
+            <label>
                 Primary Name
             </label>
-
 
             <input
                 type="text"
                 id="primaryName"
-                maxlength="50"
                 value="${escapeHTML(card.card_primary_name)}"
             >
 
@@ -862,55 +1221,55 @@
 
         <div class="field">
 
-            <label for="secondaryName">
+            <label>
                 Secondary Name
             </label>
-
 
             <input
                 type="text"
                 id="secondaryName"
-                maxlength="50"
                 value="${escapeHTML(card.card_secondary_name)}"
             >
 
         </div>
 
 
+        <!-- FACTS -->
 
-        <!-- FACT PARAGRAPH -->
-
-        <div class="paragraph-helper">
+        <div class="text-section">
 
             <h3>
-                Paragraph → Facts
+                Facts
             </h3>
 
+            <div class="section-description">
 
-            <div class="paragraph-help">
+                Paste a paragraph below.
 
-                Paste a paragraph here.
-                Word wrapping will keep each
-                card line at ${MAX_FACT_CHARS}
-                characters or fewer.
+                The wrapper will automatically
+                break it into words without
+                exceeding 38 characters per line.
+
+                <br><br>
+
+                Maximum:
+                <strong>
+                    5 lines × 38 characters
+                </strong>
 
             </div>
 
 
-            <label for="factParagraph">
-                Fact Paragraph
-            </label>
-
             <textarea
                 id="factParagraph"
-                placeholder="Paste paragraph here..."
+                placeholder="Paste your facts paragraph here..."
             >${escapeHTML(card.fact_paragraph)}</textarea>
 
 
             <button
                 type="button"
-                id="wrapFacts"
                 class="primary"
+                id="wrapFacts"
             >
                 Word Wrap → Facts
             </button>
@@ -926,26 +1285,70 @@
 
             <div
                 class="wrap-status"
-                id="wrapStatus"
+                id="factWrapStatus"
             ></div>
 
+
+            <div id="factsContainer"></div>
+
         </div>
 
 
+        <!-- ABILITIES -->
 
-        <!-- FACTS -->
-
-        <div class="facts-header">
+        <div class="text-section">
 
             <h3>
-                Facts
+                Abilities
             </h3>
 
+
+            <div class="section-description">
+
+                Paste game mechanics or abilities here.
+
+                <br><br>
+
+                Maximum:
+                <strong>
+                    5 lines × 38 characters
+                </strong>
+
+            </div>
+
+
+            <textarea
+                id="abilitiesParagraph"
+                placeholder="Paste game mechanics or abilities here..."
+            >${escapeHTML(card.abilities_paragraph)}</textarea>
+
+
+            <button
+                type="button"
+                class="primary"
+                id="wrapAbilities"
+            >
+                Word Wrap → Abilities
+            </button>
+
+
+            <button
+                type="button"
+                id="clearAbilities"
+            >
+                Clear Abilities
+            </button>
+
+
+            <div
+                class="wrap-status"
+                id="abilitiesWrapStatus"
+            ></div>
+
+
+            <div id="abilitiesContainer"></div>
+
         </div>
-
-
-        <div id="factsContainer"></div>
-
 
 
         <!-- FOOTER -->
@@ -957,18 +1360,15 @@
 
         <div class="two-column">
 
-
             <div class="field">
 
-                <label for="cardExpansion">
+                <label>
                     Expansion
                 </label>
-
 
                 <input
                     type="text"
                     id="cardExpansion"
-                    maxlength="50"
                     value="${escapeHTML(card.card_expantion)}"
                 >
 
@@ -977,36 +1377,31 @@
 
             <div class="field">
 
-                <label for="cardArtist">
+                <label>
                     Artist
                 </label>
-
 
                 <input
                     type="text"
                     id="cardArtist"
-                    maxlength="50"
                     value="${escapeHTML(card.card_artist_name)}"
                 >
 
             </div>
 
-
         </div>
-
 
     `;
 
 
-
                         /*
-                         * Set selects after HTML exists
+                         * Set select values.
                          */
 
                         document.getElementById(
-                                "suiteDisplay"
+                                "cardSuite"
                         ).value =
-                                getSelectedSuite(card);
+                                card.suite;
 
 
                         document.getElementById(
@@ -1021,17 +1416,17 @@
                                 card.card_rairity;
 
 
-
                         /*
-                         * Create fact inputs
+                         * Render lines.
                          */
 
-                        renderFactFields();
+                        renderFacts();
 
+                        renderAbilities();
 
 
                         /*
-                         * Button events
+                         * Word wrap buttons.
                          */
 
                         document.getElementById(
@@ -1042,13 +1437,29 @@
 
                                         saveCurrentCard();
 
-                                        wrapParagraphIntoFacts();
-
-                                        renderFactFields();
+                                        wrapText("facts");
 
                                 }
                         );
 
+
+                        document.getElementById(
+                                "wrapAbilities"
+                        ).addEventListener(
+                                "click",
+                                function () {
+
+                                        saveCurrentCard();
+
+                                        wrapText("abilities");
+
+                                }
+                        );
+
+
+                        /*
+                         * Clear Facts.
+                         */
 
                         document.getElementById(
                                 "clearFacts"
@@ -1058,9 +1469,14 @@
 
                                         saveCurrentCard();
 
+
+                                        cards[currentCard]
+                                                .fact_paragraph = "";
+
+
                                         for (
                                                 let i = 1;
-                                                i <= MAX_FACTS;
+                                                i <= 5;
                                                 i++
                                         ) {
 
@@ -1071,10 +1487,6 @@
                                         }
 
 
-                                        cards[currentCard]
-                                                .fact_paragraph = "";
-
-
                                         renderEditor();
 
                                 }
@@ -1082,22 +1494,36 @@
 
 
                         /*
-                         * Automatically update primary name
-                         * in navigation.
+                         * Clear Abilities.
                          */
 
                         document.getElementById(
-                                "primaryName"
+                                "clearAbilities"
                         ).addEventListener(
-                                "input",
+                                "click",
                                 function () {
 
+                                        saveCurrentCard();
+
+
                                         cards[currentCard]
-                                                .card_primary_name =
-                                                this.value;
+                                                .abilities_paragraph = "";
 
 
-                                        renderNavigation();
+                                        for (
+                                                let i = 1;
+                                                i <= 5;
+                                                i++
+                                        ) {
+
+                                                cards[currentCard][
+                                                        `card_abiliies${i}`
+                                                ] = "";
+
+                                        }
+
+
+                                        renderEditor();
 
                                 }
                         );
@@ -1105,12 +1531,11 @@
                 }
 
 
+                /* =========================================================
+                   RENDER FACTS
+                ========================================================= */
 
-                /*
-                 * Render fact fields
-                 */
-
-                function renderFactFields() {
+                function renderFacts() {
 
                         const container =
                                 document.getElementById(
@@ -1127,90 +1552,18 @@
 
                         for (
                                 let i = 1;
-                                i <= MAX_FACTS;
+                                i <= 5;
                                 i++
                         ) {
 
-                                const field =
-                                        document.createElement(
-                                                "div"
-                                        );
-
-
-                                field.className =
-                                        "fact-field";
-
-
-                                field.innerHTML = `
-
-            <label for="cardFact${i}">
-                Fact ${i}
-            </label>
-
-
-            <input
-                type="text"
-                id="cardFact${i}"
-                class="card-fact"
-                data-fact="${i}"
-                maxlength="${MAX_FACT_CHARS}"
-            >
-
-
-            <div class="char-count">
-
-                <span
-                    class="current-count"
-                >
-                    0
-                </span>
-
-                / ${MAX_FACT_CHARS}
-
-            </div>
-
-        `;
-
-
                                 container.appendChild(
-                                        field
-                                );
-
-
-                                const input =
-                                        field.querySelector(
-                                                ".card-fact"
-                                        );
-
-
-                                input.value =
-                                        card[
-                                        `card_facts${i}`
-                                        ] || "";
-
-
-                                updateCounter(input);
-
-
-                                /*
-                                 * Input event
-                                 */
-
-                                input.addEventListener(
-                                        "input",
-                                        function () {
-
+                                        createLineField(
+                                                "facts",
+                                                i,
                                                 card[
-                                                        `card_facts${i}`
-                                                ] =
-                                                        this.value;
-
-
-                                                updateCounter(
-                                                        this
-                                                );
-
-                                        }
+                                                `card_facts${i}`
+                                                ] || ""
+                                        )
                                 );
 
                         }
@@ -1218,111 +1571,199 @@
                 }
 
 
+                /* =========================================================
+                   RENDER ABILITIES
+                ========================================================= */
 
-                /*
-                 * Get selected suite
-                 */
+                function renderAbilities() {
 
-                function getSelectedSuite(card) {
+                        const container =
+                                document.getElementById(
+                                        "abilitiesContainer"
+                                );
 
-                        if (
-                                card.organisms === "inline"
-                        ) {
-
-                                return "organisms";
-
-                        }
-
-
-                        if (
-                                card.dynamics === "inline"
-                        ) {
-
-                                return "dynamics";
-
-                        }
-
-
-                        if (
-                                card.foundations === "inline"
-                        ) {
-
-                                return "foundations";
-
-                        }
-
-
-                        if (
-                                card.resources === "inline"
-                        ) {
-
-                                return "resources";
-
-                        }
-
-
-                        return "";
-
-                }
-
-
-
-                /*
-                 * Save current card
-                 */
-
-                function saveCurrentCard() {
 
                         const card =
                                 cards[currentCard];
 
 
-                        const suite =
-                                document.getElementById(
-                                        "suiteDisplay"
+                        container.innerHTML = "";
+
+
+                        for (
+                                let i = 1;
+                                i <= 5;
+                                i++
+                        ) {
+
+                                container.appendChild(
+                                        createLineField(
+                                                "abilities",
+                                                i,
+                                                card[
+                                                `card_abiliies${i}`
+                                                ] || ""
+                                        )
+                                );
+
+                        }
+
+                }
+
+
+                /* =========================================================
+                   CREATE LINE FIELD
+                ========================================================= */
+
+                function createLineField(
+                        type,
+                        number,
+                        value
+                ) {
+
+                        const field =
+                                document.createElement(
+                                        "div"
                                 );
 
 
-                        /*
-                         * The editor may not exist
-                         * during initialization.
-                         */
+                        field.className =
+                                "line-field";
 
-                        if (!suite) {
+
+                        const label =
+                                type === "facts"
+                                        ? "Fact"
+                                        : "Ability";
+
+
+                        field.innerHTML = `
+
+        <div class="line-label">
+            ${label} ${number}
+        </div>
+
+        <input
+            type="text"
+            class="${type === "facts"
+                                        ? "fact-line"
+                                        : "ability-line"
+                                }"
+            data-number="${number}"
+            maxlength="${MAX_CHARS}"
+            value="${escapeHTML(value)}"
+        >
+
+        <div class="char-count">
+
+            <span class="current-count">
+                0
+            </span>
+
+            / ${MAX_CHARS}
+
+        </div>
+
+    `;
+
+
+                        const input =
+                                field.querySelector(
+                                        "input"
+                                );
+
+
+                        updateCounter(input);
+
+
+                        input.addEventListener(
+                                "input",
+                                function () {
+
+                                        const card =
+                                                cards[currentCard];
+
+
+                                        if (
+                                                type === "facts"
+                                        ) {
+
+                                                card[
+                                                        `card_facts${number}`
+                                                ] =
+                                                        this.value;
+
+                                        }
+                                        else {
+
+                                                card[
+                                                        `card_abiliies${number}`
+                                                ] =
+                                                        this.value;
+
+                                        }
+
+
+                                        updateCounter(this);
+
+                                }
+                        );
+
+
+                        return field;
+
+                }
+
+
+                /* =========================================================
+                   SAVE CURRENT CARD
+                ========================================================= */
+
+                function saveCurrentCard() {
+
+                        const suiteElement =
+                                document.getElementById(
+                                        "cardSuite"
+                                );
+
+
+                        if (!suiteElement) {
                                 return;
                         }
 
 
+                        const card =
+                                cards[currentCard];
+
+
                         /*
-                         * Suite values
+                         * Suite.
                          */
 
-                        card.organisms =
-                                suite.value === "organisms"
-                                        ? "inline"
-                                        : "none";
+                        const selectedSuite =
+                                suiteElement.value;
 
 
-                        card.dynamics =
-                                suite.value === "dynamics"
-                                        ? "inline"
-                                        : "none";
-
-
-                        card.foundations =
-                                suite.value === "foundations"
-                                        ? "inline"
-                                        : "none";
-
-
-                        card.resources =
-                                suite.value === "resources"
-                                        ? "inline"
-                                        : "none";
+                        card.suite =
+                                VALID_SUITES.includes(
+                                        selectedSuite
+                                )
+                                        ? selectedSuite
+                                        : "";
 
 
                         /*
-                         * Card fields
+                         * Illustration path.
+                         */
+
+                        card.card_illustration =
+                                document.getElementById(
+                                        "cardIllustration"
+                                ).value;
+
+
+                        /*
+                         * Main fields.
                          */
 
                         card.card_rank =
@@ -1368,7 +1809,7 @@
 
 
                         /*
-                         * Paragraph
+                         * Paragraphs.
                          */
 
                         card.fact_paragraph =
@@ -1377,19 +1818,25 @@
                                 ).value;
 
 
+                        card.abilities_paragraph =
+                                document.getElementById(
+                                        "abilitiesParagraph"
+                                ).value;
+
+
                         /*
-                         * Facts
+                         * Facts.
                          */
 
                         document
                                 .querySelectorAll(
-                                        ".card-fact"
+                                        ".fact-line"
                                 )
                                 .forEach(
                                         input => {
 
                                                 const number =
-                                                        input.dataset.fact;
+                                                        input.dataset.number;
 
 
                                                 card[
@@ -1400,40 +1847,101 @@
                                         }
                                 );
 
+
+                        /*
+                         * Abilities.
+                         */
+
+                        document
+                                .querySelectorAll(
+                                        ".ability-line"
+                                )
+                                .forEach(
+                                        input => {
+
+                                                const number =
+                                                        input.dataset.number;
+
+
+                                                card[
+                                                        `card_abiliies${number}`
+                                                ] =
+                                                        input.value;
+
+                                        }
+                                );
+
                 }
 
 
+                /* =========================================================
+                   WORD WRAP
+                ========================================================= */
 
-                /*
-                 * Word-wrap paragraph
-                 */
-
-                function wrapParagraphIntoFacts() {
+                function wrapText(type) {
 
                         const card =
                                 cards[currentCard];
 
 
-                        const paragraph =
-                                document.getElementById(
-                                        "factParagraph"
-                                ).value
-                                        .trim();
+                        let paragraph;
+
+                        let prefix;
+
+                        let statusElement;
 
 
-                        const status =
-                                document.getElementById(
-                                        "wrapStatus"
-                                );
+                        if (
+                                type === "facts"
+                        ) {
+
+                                paragraph =
+                                        document.getElementById(
+                                                "factParagraph"
+                                        ).value.trim();
 
 
-                        card.fact_paragraph =
-                                paragraph;
+                                prefix =
+                                        "card_facts";
+
+
+                                statusElement =
+                                        document.getElementById(
+                                                "factWrapStatus"
+                                        );
+
+
+                                card.fact_paragraph =
+                                        paragraph;
+
+                        }
+                        else {
+
+                                paragraph =
+                                        document.getElementById(
+                                                "abilitiesParagraph"
+                                        ).value.trim();
+
+
+                                prefix =
+                                        "card_abiliies";
+
+
+                                statusElement =
+                                        document.getElementById(
+                                                "abilitiesWrapStatus"
+                                        );
+
+
+                                card.abilities_paragraph =
+                                        paragraph;
+
+                        }
 
 
                         if (!paragraph) {
 
-                                status.textContent =
+                                statusElement.textContent =
                                         "Paste some text first.";
 
                                 return;
@@ -1442,15 +1950,19 @@
 
 
                         /*
-                         * Normalize whitespace
+                         * Normalize whitespace.
                          */
 
                         const words =
                                 paragraph
-                                        .replace(/\s+/g, " ")
+                                        .replace(
+                                                /\s+/g,
+                                                " "
+                                        )
                                         .split(" ")
                                         .filter(
-                                                word => word.length > 0
+                                                word =>
+                                                        word.length > 0
                                         );
 
 
@@ -1459,23 +1971,22 @@
                         let currentLine = "";
 
 
-
                         /*
-                         * Build lines.
+                         * Build lines no longer
+                         * than 38 characters.
                          */
 
                         words.forEach(
                                 word => {
 
                                         /*
-                                         * If a single word is
-                                         * longer than 38 characters,
-                                         * split it.
+                                         * Handle words longer
+                                         * than 38 characters.
                                          */
 
                                         if (
                                                 word.length >
-                                                MAX_FACT_CHARS
+                                                MAX_CHARS
                                         ) {
 
                                                 if (currentLine) {
@@ -1495,20 +2006,20 @@
 
                                                 while (
                                                         remaining.length >
-                                                        MAX_FACT_CHARS
+                                                        MAX_CHARS
                                                 ) {
 
                                                         lines.push(
                                                                 remaining.substring(
                                                                         0,
-                                                                        MAX_FACT_CHARS
+                                                                        MAX_CHARS
                                                                 )
                                                         );
 
 
                                                         remaining =
                                                                 remaining.substring(
-                                                                        MAX_FACT_CHARS
+                                                                        MAX_CHARS
                                                                 );
 
                                                 }
@@ -1523,11 +2034,6 @@
                                         }
 
 
-
-                                        /*
-                                         * Try the next word.
-                                         */
-
                                         const testLine =
                                                 currentLine
                                                         ? `${currentLine} ${word}`
@@ -1536,13 +2042,14 @@
 
                                         if (
                                                 testLine.length <=
-                                                MAX_FACT_CHARS
+                                                MAX_CHARS
                                         ) {
 
                                                 currentLine =
                                                         testLine;
 
-                                        } else {
+                                        }
+                                        else {
 
                                                 if (currentLine) {
 
@@ -1562,11 +2069,6 @@
                         );
 
 
-
-                        /*
-                         * Final line
-                         */
-
                         if (currentLine) {
 
                                 lines.push(
@@ -1576,53 +2078,70 @@
                         }
 
 
-
                         /*
-                         * Put lines into facts.
+                         * Save first five lines.
                          */
 
                         for (
                                 let i = 1;
-                                i <= MAX_FACTS;
+                                i <= 5;
                                 i++
                         ) {
 
                                 card[
-                                        `card_facts${i}`
+                                        `${prefix}${i}`
                                 ] =
                                         lines[i - 1] || "";
 
                         }
 
 
-
                         /*
-                         * Status
+                         * Report overflow.
                          */
 
                         if (
-                                lines.length > MAX_FACTS
+                                lines.length >
+                                MAX_LINES
                         ) {
 
-                                status.textContent =
+                                statusElement.textContent =
                                         `Wrapped into ${lines.length} lines. ` +
-                                        `Only the first ${MAX_FACTS} lines ` +
-                                        `fit on the card.`;
+                                        `Only the first 5 lines fit. ` +
+                                        `${lines.length - MAX_LINES} line(s) were not stored.`;
 
-                        } else {
+                        }
+                        else {
 
-                                status.textContent =
-                                        `Wrapped into ${lines.length} lines.`;
+                                statusElement.textContent =
+                                        `Wrapped into ${lines.length} line(s).`;
+
+                        }
+
+
+                        /*
+                         * Refresh line inputs.
+                         */
+
+                        if (
+                                type === "facts"
+                        ) {
+
+                                renderFacts();
+
+                        }
+                        else {
+
+                                renderAbilities();
 
                         }
 
                 }
 
 
-
-                /*
-                 * Update character counter
-                 */
+                /* =========================================================
+                   CHARACTER COUNTER
+                ========================================================= */
 
                 function updateCounter(input) {
 
@@ -1633,7 +2152,7 @@
                                         );
 
 
-                        const container =
+                        const countContainer =
                                 input.parentElement
                                         .querySelector(
                                                 ".char-count"
@@ -1651,16 +2170,17 @@
 
                         if (
                                 input.value.length >=
-                                MAX_FACT_CHARS
+                                MAX_CHARS
                         ) {
 
-                                container.classList.add(
+                                countContainer.classList.add(
                                         "limit"
                                 );
 
-                        } else {
+                        }
+                        else {
 
-                                container.classList.remove(
+                                countContainer.classList.remove(
                                         "limit"
                                 );
 
@@ -1669,10 +2189,9 @@
                 }
 
 
-
-                /*
-                 * Previous card
-                 */
+                /* =========================================================
+                   PREVIOUS CARD
+                ========================================================= */
 
                 document.getElementById(
                         "previousCard"
@@ -1689,6 +2208,7 @@
 
                                         currentCard--;
 
+
                                         renderEditor();
 
                                         renderNavigation();
@@ -1699,10 +2219,9 @@
                 );
 
 
-
-                /*
-                 * Next card
-                 */
+                /* =========================================================
+                   NEXT CARD
+                ========================================================= */
 
                 document.getElementById(
                         "nextCard"
@@ -1720,6 +2239,7 @@
 
                                         currentCard++;
 
+
                                         renderEditor();
 
                                         renderNavigation();
@@ -1730,10 +2250,126 @@
                 );
 
 
+                /* =========================================================
+                   BUILD JSON
+                ========================================================= */
 
-                /*
-                 * Create JSON
-                 */
+                function buildJSON() {
+
+                        /*
+                         * Save current card first.
+                         */
+
+                        saveCurrentCard();
+
+
+                        return cards.map(
+                                card => {
+
+                                        return {
+
+                                                /*
+                                                 * Suite.
+                                                 */
+
+                                                suite:
+                                                        card.suite,
+
+
+                                                /*
+                                                 * Illustration.
+                                                 */
+
+                                                card_illustration:
+                                                        card.card_illustration,
+
+
+                                                /*
+                                                 * Card information.
+                                                 */
+
+                                                card_rank:
+                                                        card.card_rank,
+
+                                                card_rairity:
+                                                        card.card_rairity,
+
+                                                card_year:
+                                                        card.card_year,
+
+
+                                                /*
+                                                 * Facts.
+                                                 */
+
+                                                card_facts1:
+                                                        card.card_facts1,
+
+                                                card_facts2:
+                                                        card.card_facts2,
+
+                                                card_facts3:
+                                                        card.card_facts3,
+
+                                                card_facts4:
+                                                        card.card_facts4,
+
+                                                card_facts5:
+                                                        card.card_facts5,
+
+
+                                                /*
+                                                 * Abilities.
+                                                 */
+
+                                                card_abiliies1:
+                                                        card.card_abiliies1,
+
+                                                card_abiliies2:
+                                                        card.card_abiliies2,
+
+                                                card_abiliies3:
+                                                        card.card_abiliies3,
+
+                                                card_abiliies4:
+                                                        card.card_abiliies4,
+
+                                                card_abiliies5:
+                                                        card.card_abiliies5,
+
+
+                                                /*
+                                                 * Names.
+                                                 */
+
+                                                card_primary_name:
+                                                        card.card_primary_name,
+
+                                                card_secondary_name:
+                                                        card.card_secondary_name,
+
+
+                                                /*
+                                                 * Footer.
+                                                 */
+
+                                                card_expantion:
+                                                        card.card_expantion,
+
+                                                card_artist_name:
+                                                        card.card_artist_name
+
+                                        };
+
+                                }
+                        );
+
+                }
+
+
+                /* =========================================================
+                   CREATE JSON
+                ========================================================= */
 
                 document.getElementById(
                         "createJson"
@@ -1741,115 +2377,36 @@
                         "click",
                         function () {
 
-                                saveCurrentCard();
+                                const output =
+                                        buildJSON();
 
-                                createJSON();
+
+                                const json =
+                                        JSON.stringify(
+                                                output,
+                                                null,
+                                                2
+                                        );
+
+
+                                document.getElementById(
+                                        "jsonOutput"
+                                ).textContent =
+                                        json;
+
+
+                                document.getElementById(
+                                        "jsonSection"
+                                ).style.display =
+                                        "block";
 
                         }
                 );
 
 
-
-                /*
-                 * Create JSON
-                 */
-
-                function createJSON() {
-
-                        const output =
-                                cards.map(
-                                        card => {
-
-                                                const data = {
-
-                                                        organisms:
-                                                                card.organisms,
-
-                                                        dynamics:
-                                                                card.dynamics,
-
-                                                        foundations:
-                                                                card.foundations,
-
-                                                        resources:
-                                                                card.resources,
-
-                                                        card_rank:
-                                                                card.card_rank,
-
-                                                        card_rairity:
-                                                                card.card_rairity,
-
-                                                        card_year:
-                                                                card.card_year,
-
-                                                        card_primary_name:
-                                                                card.card_primary_name,
-
-                                                        card_secondary_name:
-                                                                card.card_secondary_name,
-
-                                                        card_expantion:
-                                                                card.card_expantion,
-
-                                                        card_artist_name:
-                                                                card.card_artist_name
-
-                                                };
-
-
-                                                /*
-                                                 * Facts 1-10
-                                                 */
-
-                                                for (
-                                                        let i = 1;
-                                                        i <= MAX_FACTS;
-                                                        i++
-                                                ) {
-
-                                                        data[
-                                                                `card_facts${i}`
-                                                        ] =
-                                                                card[
-                                                                `card_facts${i}`
-                                                                ] || "";
-
-                                                }
-
-
-                                                return data;
-
-                                        }
-                                );
-
-
-                        const json =
-                                JSON.stringify(
-                                        output,
-                                        null,
-                                        2
-                                );
-
-
-                        document.getElementById(
-                                "jsonOutput"
-                        ).textContent =
-                                json;
-
-
-                        document.getElementById(
-                                "jsonSection"
-                        ).style.display =
-                                "block";
-
-                }
-
-
-
-                /*
-                 * Copy JSON
-                 */
+                /* =========================================================
+                   COPY JSON
+                ========================================================= */
 
                 document.getElementById(
                         "copyJson"
@@ -1857,21 +2414,24 @@
                         "click",
                         async function () {
 
-                                saveCurrentCard();
-
-                                createJSON();
+                                const output =
+                                        buildJSON();
 
 
                                 const json =
-                                        document.getElementById(
-                                                "jsonOutput"
-                                        ).textContent;
+                                        JSON.stringify(
+                                                output,
+                                                null,
+                                                2
+                                        );
 
 
                                 try {
 
                                         await navigator.clipboard
-                                                .writeText(json);
+                                                .writeText(
+                                                        json
+                                                );
 
 
                                         this.textContent =
@@ -1888,11 +2448,49 @@
                                                 1500
                                         );
 
+                                }
+                                catch (error) {
 
-                                } catch (error) {
+                                        const textArea =
+                                                document.createElement(
+                                                        "textarea"
+                                                );
 
-                                        alert(
-                                                "Unable to copy JSON."
+
+                                        textArea.value =
+                                                json;
+
+
+                                        document.body.appendChild(
+                                                textArea
+                                        );
+
+
+                                        textArea.select();
+
+
+                                        document.execCommand(
+                                                "copy"
+                                        );
+
+
+                                        document.body.removeChild(
+                                                textArea
+                                        );
+
+
+                                        this.textContent =
+                                                "JSON Copied!";
+
+
+                                        setTimeout(
+                                                () => {
+
+                                                        this.textContent =
+                                                                "Copy JSON";
+
+                                                },
+                                                1500
                                         );
 
                                 }
@@ -1901,14 +2499,88 @@
                 );
 
 
+                /* =========================================================
+                   DOWNLOAD JSON
+                ========================================================= */
 
-                /*
-                 * Escape HTML
-                 */
+                document.getElementById(
+                        "downloadJson"
+                ).addEventListener(
+                        "click",
+                        function () {
+
+                                const output =
+                                        buildJSON();
+
+
+                                const json =
+                                        JSON.stringify(
+                                                output,
+                                                null,
+                                                2
+                                        );
+
+
+                                const blob =
+                                        new Blob(
+                                                [json],
+                                                {
+                                                        type:
+                                                                "application/json"
+                                                }
+                                        );
+
+
+                                const url =
+                                        URL.createObjectURL(
+                                                blob
+                                        );
+
+
+                                const link =
+                                        document.createElement(
+                                                "a"
+                                        );
+
+
+                                link.href =
+                                        url;
+
+
+                                link.download =
+                                        "into-the-wild-cards.json";
+
+
+                                document.body.appendChild(
+                                        link
+                                );
+
+
+                                link.click();
+
+
+                                document.body.removeChild(
+                                        link
+                                );
+
+
+                                URL.revokeObjectURL(
+                                        url
+                                );
+
+                        }
+                );
+
+
+                /* =========================================================
+                   ESCAPE HTML
+                ========================================================= */
 
                 function escapeHTML(value) {
 
-                        return String(value || "")
+                        return String(
+                                value || ""
+                        )
                                 .replace(
                                         /&/g,
                                         "&amp;"
@@ -1933,76 +2605,64 @@
                 }
 
 
+                /* =========================================================
+                   START
+                ========================================================= */
+
+                createEmptyDeck();
+
+                renderEditor();
+
+                renderNavigation();
+
 
                 /*
-                 * Load existing cards from cards.json
+                 * Automatically try cards.json.
+                 *
+                 * If it does not exist, start with
+                 * 52 blank cards.
                  */
 
-                async function loadExistingCards() {
+                fetch(
+                        "cards.json",
+                        {
+                                cache: "no-store"
+                        }
+                )
+                        .then(
+                                response => {
 
-                        try {
+                                        if (!response.ok) {
 
-                                const response =
-                                        await fetch("cards.json");
+                                                throw new Error(
+                                                        "No cards.json"
+                                                );
 
-                                if (response.ok) {
+                                        }
 
-                                        const existingCards =
-                                                await response.json();
 
-                                        /*
-                                         * Merge fetched cards into the cards array
-                                         * while retaining empty card defaults
-                                         */
-
-                                        existingCards.forEach(
-                                                (existingCard, index) => {
-
-                                                        if (
-                                                                index < cards.length
-                                                        ) {
-
-                                                                cards[index] = {
-                                                                        ...cards[index],
-                                                                        ...existingCard
-                                                                };
-
-                                                        }
-
-                                                }
-                                        );
+                                        return response.json();
 
                                 }
+                        )
+                        .then(
+                                data => {
 
-                        } catch (error) {
+                                        loadDeck(data);
 
-                                console.warn(
-                                        "Could not load cards.json:",
-                                        error
-                                );
+                                }
+                        )
+                        .catch(
+                                () => {
 
-                        }
+                                        document.getElementById(
+                                                "loadStatus"
+                                        ).textContent =
+                                                "No cards.json loaded. " +
+                                                "Starting with 52 blank cards.";
 
-                }
-
-
-
-                /*
-                 * Initial display
-                 */
-
-                async function initializeApp() {
-
-                        await loadExistingCards();
-
-                        renderEditor();
-
-                        renderNavigation();
-
-                }
-
-
-                initializeApp();
+                                }
+                        );
 
 
         </script>
