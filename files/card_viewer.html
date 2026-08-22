@@ -90,7 +90,7 @@
 
         <div id="controls">
 
-                <div id="downloadAll"></div>
+                <button type="button" id="downloadAll">Download All Cards</button>
 
         </div>
 
@@ -360,6 +360,26 @@
 
 
                         /*
+                         * Validate first parse
+                         */
+
+                        if (
+                                svg.nodeName === "parsererror"
+                        ) {
+
+                                console.error(
+                                        "SVG parse error:",
+                                        svg.textContent
+                                );
+
+                                throw new Error(
+                                        "Failed to parse SVG template"
+                                );
+
+                        }
+
+
+                        /*
                          * Replace template values
                          */
 
@@ -575,7 +595,31 @@
                                         );
 
 
-                        return newDocument.documentElement;
+                        const finalSVG =
+                                newDocument.documentElement;
+
+
+                        /*
+                         * Validate parse after substitution
+                         */
+
+                        if (
+                                finalSVG.nodeName === "parsererror"
+                        ) {
+
+                                console.error(
+                                        "SVG parse error after substitution:",
+                                        finalSVG.textContent
+                                );
+
+                                throw new Error(
+                                        "Failed to parse SVG after template substitution"
+                                );
+
+                        }
+
+
+                        return finalSVG;
 
                 }
 
@@ -834,12 +878,26 @@
                  * Download All button
                  */
 
-                document.getElementById(
-                        "downloadAll"
-                ).addEventListener(
-                        "click",
-                        downloadAllCards
-                );
+                function initializeDownloadButton() {
+
+                        const downloadAllButton =
+                                document.getElementById(
+                                        "downloadAll"
+                                );
+
+                        if (downloadAllButton) {
+
+                                downloadAllButton.addEventListener(
+                                        "click",
+                                        downloadAllCards
+                                );
+
+                        }
+
+                }
+
+
+                initializeDownloadButton();
 
 
 
