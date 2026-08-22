@@ -799,11 +799,22 @@
                         renderNavigation();
 
 
+                        let statusMessage =
+                                `Loaded ${loadedCards.length} card(s). ` +
+                                `Editor contains ${TOTAL_CARDS} card slots.`;
+
+                        if (loadedCards.length > TOTAL_CARDS) {
+
+                                statusMessage +=
+                                        ` Warning: ${loadedCards.length - TOTAL_CARDS} card(s) beyond ` +
+                                        `the supported limit were discarded.`;
+
+                        }
+
                         document.getElementById(
                                 "loadStatus"
                         ).textContent =
-                                `Loaded ${loadedCards.length} card(s). ` +
-                                `Editor contains ${TOTAL_CARDS} card slots.`;
+                                statusMessage;
 
                 }
 
@@ -1404,15 +1415,84 @@
                                 card.suite;
 
 
-                        document.getElementById(
-                                "cardRank"
-                        ).value =
+                        const rankSelect =
+                                document.getElementById(
+                                        "cardRank"
+                                );
+
+                        const raritySelect =
+                                document.getElementById(
+                                        "cardRarity"
+                                );
+
+
+                        /*
+                         * Handle card_rank: add temporary option if value doesn't match.
+                         */
+
+                        if (
+                                card.card_rank &&
+                                !Array.from(rankSelect.options).some(
+                                        opt => opt.value === card.card_rank
+                                )
+                        ) {
+
+                                const tempOption =
+                                        document.createElement(
+                                                "option"
+                                        );
+
+                                tempOption.value =
+                                        card.card_rank;
+
+                                tempOption.textContent =
+                                        `${card.card_rank} (non-standard)`;
+
+                                tempOption.style.color =
+                                        "#c00";
+
+                                rankSelect.appendChild(
+                                        tempOption
+                                );
+
+                        }
+
+                        rankSelect.value =
                                 card.card_rank;
 
 
-                        document.getElementById(
-                                "cardRarity"
-                        ).value =
+                        /*
+                         * Handle card_rairity: add temporary option if value doesn't match.
+                         */
+
+                        if (
+                                card.card_rairity &&
+                                !Array.from(raritySelect.options).some(
+                                        opt => opt.value === card.card_rairity
+                                )
+                        ) {
+
+                                const tempOption =
+                                        document.createElement(
+                                                "option"
+                                        );
+
+                                tempOption.value =
+                                        card.card_rairity;
+
+                                tempOption.textContent =
+                                        `${card.card_rairity} (non-standard)`;
+
+                                tempOption.style.color =
+                                        "#c00";
+
+                                raritySelect.appendChild(
+                                        tempOption
+                                );
+
+                        }
+
+                        raritySelect.value =
                                 card.card_rairity;
 
 
@@ -2296,6 +2376,17 @@
 
                                                 card_year:
                                                         card.card_year,
+
+
+                                                /*
+                                                 * Paragraphs.
+                                                 */
+
+                                                fact_paragraph:
+                                                        card.fact_paragraph,
+
+                                                abilities_paragraph:
+                                                        card.abilities_paragraph,
 
 
                                                 /*
