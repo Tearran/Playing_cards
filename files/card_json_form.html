@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Into the Wild - Card Editor</title>
+
+
+        <style>
+                * {
+                        box-sizing: border-box;
+                }
+
+
+                body {
+                        font-family: Arial, sans-serif;
+                        margin: 0;
+                        padding: 20px;
+                        background: #eeeeee;
+                        color: #222;
+                }
+
+
+                /*
+         * Main application
+         */
+
+                #app {
+                        max-width: 1000px;
+                        margin: auto;
+                }
+
+
+                /*
+         * Header
+         */
+
+                .header {
+                        background: white;
+                        border: 1px solid #ccc;
+                        border-radius: 8px;
+                        padding: 20px;
+                        margin-bottom: 15px;
+                }
+
+
+                .header h1 {
+                        margin: 0 0 15px 0;
+                }
+
+
+                /*
+         * Navigation
+         */
+
+                .navigation {
+                        background: white;
+                        border: 1px solid #ccc;
+                        border-radius: 8px;
+                        padding: 15px;
+                        margin-bottom: 15px;
+                }
+
+
+                .nav-main {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 15px;
+                        margin-bottom: 15px;
+                }
+
+
+                .nav-main button {
+                        min-width: 100px;
+                }
+
+
+                #cardPosition {
+                        font-weight: bold;
+                        min-width: 120px;
+                        text-align: center;
+                }
+
+
+                /*
+         * Card number buttons
+         */
+
+                #cardNavigation {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 5px;
+                        justify-content: center;
+                }
+
+
+                .card-nav-button {
+                        width: 48px;
+                        min-height: 36px;
+                        padding: 4px;
+                        margin: 0;
+                        font-size: 11px;
+                        overflow: hidden;
+                }
+
+
+                .card-nav-button.active {
+                        font-weight: bold;
+                        outline: 3px solid #333;
+                }
+
+
+                .card-nav-button.complete {
+                        background: #d9f2d9;
+                }
+
+
+                /*
+         * Editor
+         */
+
+                #editor {
+                        background: white;
+                        border: 1px solid #ccc;
+                        border-radius: 8px;
+                        padding: 20px;
+                        min-height: 500px;
+                }
+
+
+                #editor h2 {
+                        margin-top: 0;
+                }
+
+
+                /*
+         * Form fields
+         */
+
+                .field {
+                        margin-bottom: 15px;
+                }
+
+
+                label {
+                        display: block;
+                        font-weight: bold;
+                        margin-bottom: 5px;
+                }
+
+
+                input,
+                select,
+                textarea {
+                        width: 100%;
+                        padding: 9px;
+                        font-family: Arial, sans-serif;
+                        font-size: 14px;
+                }
+
+
+                textarea {
+                        min-height: 120px;
+                        resize: vertical;
+                }
+
+
+                /*
+         * Two-column fields
+         */
+
+                .two-column {
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 15px;
+                }
+
+
+                /*
+         * Paragraph helper
+         */
+
+                .paragraph-helper {
+                        background: #f7f7f7;
+                        border: 1px solid #ccc;
+                        border-radius: 6px;
+                        padding: 15px;
+                        margin: 20px 0;
+                }
+
+
+                .paragraph-helper h3 {
+                        margin-top: 0;
+                }
+
+
+                .paragraph-help {
+                        font-size: 13px;
+                        color: #666;
+                        margin-bottom: 10px;
+                }
+
+
+                .wrap-status {
+                        font-size: 13px;
+                        color: #555;
+                        margin-top: 8px;
+                }
+
+
+                /*
+         * Facts
+         */
+
+                .facts-header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                }
+
+
+                .fact-field {
+                        margin-bottom: 12px;
+                }
+
+
+                .char-count {
+                        font-size: 12px;
+                        color: #777;
+                        text-align: right;
+                        margin-top: 3px;
+                }
+
+
+                .char-count.limit {
+                        color: #c00;
+                        font-weight: bold;
+                }
+
+
+                .card-fact.wrapped {
+                        background: #f7fff7;
+                }
+
+
+                /*
+         * Buttons
+         */
+
+                button {
+                        padding: 10px 18px;
+                        margin: 5px;
+                        border: 1px solid #aaa;
+                        border-radius: 5px;
+                        background: #f5f5f5;
+                        cursor: pointer;
+                }
+
+
+                button:hover {
+                        background: #e5e5e5;
+                }
+
+
+                .danger {
+                        background: #f8dddd;
+                }
+
+
+                .primary {
+                        background: #dcecff;
+                }
+
+
+                /*
+         * Bottom controls
+         */
+
+                .bottom-controls {
+                        background: white;
+                        border: 1px solid #ccc;
+                        border-radius: 8px;
+                        padding: 15px;
+                        margin-top: 15px;
+                        text-align: center;
+                }
+
+
+                /*
+         * JSON output
+         */
+
+                #jsonSection {
+                        margin-top: 15px;
+                }
+
+
+                #jsonOutput {
+                        width: 100%;
+                        min-height: 400px;
+                        background: #222;
+                        color: #eee;
+                        padding: 15px;
+                        white-space: pre;
+                        overflow: auto;
+                        font-family: monospace;
+                }
+
+
+                /*
+         * Responsive
+         */
+
+                @media (max-width: 650px) {
+
+                        body {
+                                padding: 10px;
+                        }
+
+
+                        .two-column {
+                                grid-template-columns: 1fr;
+                        }
+
+
+                        .nav-main {
+                                gap: 5px;
+                        }
+
+
+                        .nav-main button {
+                                min-width: 80px;
+                        }
+
+
+                        .card-nav-button {
+                                width: 40px;
+                        }
+
+                }
+        </style>
+
+</head>
+
+
+<body>
+
+
+        <div id="app">
+
+
+                <!-- HEADER -->
+
+                <div class="header">
+
+                        <h1>Into the Wild</h1>
+
+                        <div>
+                                52 Card Deck Editor
+                        </div>
+
+                </div>
+
+
+
+                <!-- NAVIGATION -->
+
+                <div class="navigation">
+
+
+                        <div class="nav-main">
+
+                                <button type="button" id="previousCard">
+                                        ◀ Previous
+                                </button>
+
+
+                                <div id="cardPosition">
+                                        Card 1 of 52
+                                </div>
+
+
+                                <button type="button" id="nextCard">
+                                        Next ▶
+                                </button>
+
+                        </div>
+
+
+                        <div id="cardNavigation"></div>
+
+                </div>
+
+
+
+                <!-- CURRENT CARD -->
+
+                <div id="editor"></div>
+
+
+
+                <!-- BOTTOM CONTROLS -->
+
+                <div class="bottom-controls">
+
+                        <button type="button" class="primary" id="createJson">
+                                Create JSON
+                        </button>
+
+
+                        <button type="button" id="copyJson">
+                                Copy JSON
+                        </button>
+
+                </div>
+
+
+
+                <!-- JSON -->
+
+                <div id="jsonSection" style="display:none;">
+
+                        <h2>JSON Output</h2>
+
+                        <pre id="jsonOutput"></pre>
+
+                </div>
+
+
+        </div>
+
+
+
+        <script>
+
+
+                /*
+                 * SETTINGS
+                 */
+
+                const TOTAL_CARDS = 52;
+
+                const MAX_FACTS = 10;
+
+                const MAX_FACT_CHARS = 38;
+
+
+
+                /*
+                 * Current card
+                 *
+                 * Zero-based index.
+                 */
+
+                let currentCard = 0;
+
+
+
+                /*
+                 * Create empty card data
+                 */
+
+                function createEmptyCard() {
+
+                        const card = {
+
+                                organisms: "none",
+
+                                dynamics: "none",
+
+                                foundations: "none",
+
+                                resources: "none",
+
+                                card_rank: "",
+
+                                card_rairity: "",
+
+                                card_year: "",
+
+                                card_primary_name: "",
+
+                                card_secondary_name: "",
+
+                                card_expantion: "",
+
+                                card_artist_name: ""
+
+                        };
+
+
+                        /*
+                         * Facts 1-10
+                         */
+
+                        for (
+                                let i = 1;
+                                i <= MAX_FACTS;
+                                i++
+                        ) {
+
+                                card[
+                                        `card_facts${i}`
+                                ] = "";
+
+                        }
+
+
+                        /*
+                         * Paragraph helper text
+                         */
+
+                        card.fact_paragraph = "";
+
+
+                        return card;
+
+                }
+
+
+
+                /*
+                 * Create all 52 cards
+                 */
+
+                const cards = [];
+
+
+                for (
+                        let i = 0;
+                        i < TOTAL_CARDS;
+                        i++
+                ) {
+
+                        cards.push(
+                                createEmptyCard()
+                        );
+
+                }
+
+
+
+                /*
+                 * Render navigation buttons
+                 */
+
+                function renderNavigation() {
+
+                        const navigation =
+                                document.getElementById(
+                                        "cardNavigation"
+                                );
+
+
+                        navigation.innerHTML = "";
+
+
+                        cards.forEach(
+                                (card, index) => {
+
+                                        const button =
+                                                document.createElement(
+                                                        "button"
+                                                );
+
+
+                                        button.type =
+                                                "button";
+
+
+                                        button.className =
+                                                "card-nav-button";
+
+
+                                        /*
+                                         * Show card number.
+                                         */
+
+                                        button.textContent =
+                                                String(index + 1);
+
+
+                                        /*
+                                         * Active card
+                                         */
+
+                                        if (
+                                                index === currentCard
+                                        ) {
+
+                                                button.classList.add(
+                                                        "active"
+                                                );
+
+                                        }
+
+
+                                        /*
+                                         * Mark cards that have
+                                         * a primary name.
+                                         */
+
+                                        if (
+                                                card.card_primary_name
+                                        ) {
+
+                                                button.classList.add(
+                                                        "complete"
+                                                );
+
+
+                                                button.title =
+                                                        card.card_primary_name;
+
+                                        }
+
+
+                                        button.addEventListener(
+                                                "click",
+                                                function () {
+
+                                                        saveCurrentCard();
+
+                                                        currentCard =
+                                                                index;
+
+                                                        renderEditor();
+
+                                                        renderNavigation();
+
+                                                }
+                                        );
+
+
+                                        navigation.appendChild(
+                                                button
+                                        );
+
+                                }
+                        );
+
+
+                        document.getElementById(
+                                "cardPosition"
+                        ).textContent =
+                                `Card ${currentCard + 1} of ${TOTAL_CARDS}`;
+
+                }
+
+
+
+                /*
+                 * Render current card editor
+                 */
+
+                function renderEditor() {
+
+                        const editor =
+                                document.getElementById(
+                                        "editor"
+                                );
+
+
+                        const card =
+                                cards[currentCard];
+
+
+                        editor.innerHTML = `
+
+        <h2>
+            Card ${currentCard + 1}
+        </h2>
+
+
+
+        <!-- SUITE -->
+
+        <div class="field">
+
+            <label>
+                Suite Display
+            </label>
+
+
+            <select
+                id="suiteDisplay"
+            >
+
+                <option
+                    value=""
+                >
+                    None
+                </option>
+
+                <option
+                    value="organisms"
+                >
+                    Organisms
+                </option>
+
+                <option
+                    value="dynamics"
+                >
+                    Dynamics
+                </option>
+
+                <option
+                    value="foundations"
+                >
+                    Foundations
+                </option>
+
+                <option
+                    value="resources"
+                >
+                    Resources
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- RANK / RARITY / YEAR -->
+
+        <div class="two-column">
+
+
+            <div class="field">
+
+                <label>
+                    Rank
+                </label>
+
+
+                <select
+                    id="cardRank"
+                >
+
+                    <option value="">
+                        Select Rank
+                    </option>
+
+                    <option value="A">
+                        A
+                    </option>
+
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+
+                    <option value="J">
+                        J
+                    </option>
+
+                    <option value="Q">
+                        Q
+                    </option>
+
+                    <option value="K">
+                        K
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="field">
+
+                <label>
+                    Rarity
+                </label>
+
+
+                <select
+                    id="cardRarity"
+                >
+
+                    <option value="">
+                        Select Rarity
+                    </option>
+
+                    <option value="C">
+                        C - Common
+                    </option>
+
+                    <option value="U">
+                        U - Uncommon
+                    </option>
+
+                    <option value="R">
+                        R - Rare
+                    </option>
+
+                    <option value="E">
+                        E - Endangered
+                    </option>
+
+                </select>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="field">
+
+            <label>
+                Year
+            </label>
+
+
+            <input
+                type="text"
+                id="cardYear"
+                value="${escapeHTML(card.card_year)}"
+            >
+
+        </div>
+
+
+
+        <!-- NAMES -->
+
+        <h3>
+            Names
+        </h3>
+
+
+        <div class="field">
+
+            <label>
+                Primary Name
+            </label>
+
+
+            <input
+                type="text"
+                id="primaryName"
+                maxlength="50"
+                value="${escapeHTML(card.card_primary_name)}"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                Secondary Name
+            </label>
+
+
+            <input
+                type="text"
+                id="secondaryName"
+                maxlength="50"
+                value="${escapeHTML(card.card_secondary_name)}"
+            >
+
+        </div>
+
+
+
+        <!-- FACT PARAGRAPH -->
+
+        <div class="paragraph-helper">
+
+            <h3>
+                Paragraph → Facts
+            </h3>
+
+
+            <div class="paragraph-help">
+
+                Paste a paragraph here.
+                Word wrapping will keep each
+                card line at ${MAX_FACT_CHARS}
+                characters or fewer.
+
+            </div>
+
+
+            <textarea
+                id="factParagraph"
+                placeholder="Paste paragraph here..."
+            >${escapeHTML(card.fact_paragraph)}</textarea>
+
+
+            <button
+                type="button"
+                id="wrapFacts"
+                class="primary"
+            >
+                Word Wrap → Facts
+            </button>
+
+
+            <button
+                type="button"
+                id="clearFacts"
+            >
+                Clear Facts
+            </button>
+
+
+            <div
+                class="wrap-status"
+                id="wrapStatus"
+            ></div>
+
+        </div>
+
+
+
+        <!-- FACTS -->
+
+        <div class="facts-header">
+
+            <h3>
+                Facts
+            </h3>
+
+        </div>
+
+
+        <div id="factsContainer"></div>
+
+
+
+        <!-- FOOTER -->
+
+        <h3>
+            Card Information
+        </h3>
+
+
+        <div class="two-column">
+
+
+            <div class="field">
+
+                <label>
+                    Expansion
+                </label>
+
+
+                <input
+                    type="text"
+                    id="cardExpansion"
+                    maxlength="50"
+                    value="${escapeHTML(card.card_expantion)}"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Artist
+                </label>
+
+
+                <input
+                    type="text"
+                    id="cardArtist"
+                    maxlength="50"
+                    value="${escapeHTML(card.card_artist_name)}"
+                >
+
+            </div>
+
+
+        </div>
+
+
+    `;
+
+
+
+                        /*
+                         * Set selects after HTML exists
+                         */
+
+                        document.getElementById(
+                                "suiteDisplay"
+                        ).value =
+                                getSelectedSuite(card);
+
+
+                        document.getElementById(
+                                "cardRank"
+                        ).value =
+                                card.card_rank;
+
+
+                        document.getElementById(
+                                "cardRarity"
+                        ).value =
+                                card.card_rairity;
+
+
+
+                        /*
+                         * Create fact inputs
+                         */
+
+                        renderFactFields();
+
+
+
+                        /*
+                         * Button events
+                         */
+
+                        document.getElementById(
+                                "wrapFacts"
+                        ).addEventListener(
+                                "click",
+                                function () {
+
+                                        saveCurrentCard();
+
+                                        wrapParagraphIntoFacts();
+
+                                        renderFactFields();
+
+                                }
+                        );
+
+
+                        document.getElementById(
+                                "clearFacts"
+                        ).addEventListener(
+                                "click",
+                                function () {
+
+                                        saveCurrentCard();
+
+                                        for (
+                                                let i = 1;
+                                                i <= MAX_FACTS;
+                                                i++
+                                        ) {
+
+                                                cards[currentCard][
+                                                        `card_facts${i}`
+                                                ] = "";
+
+                                        }
+
+
+                                        cards[currentCard]
+                                                .fact_paragraph = "";
+
+
+                                        renderEditor();
+
+                                }
+                        );
+
+
+                        /*
+                         * Automatically update primary name
+                         * in navigation.
+                         */
+
+                        document.getElementById(
+                                "primaryName"
+                        ).addEventListener(
+                                "input",
+                                function () {
+
+                                        cards[currentCard]
+                                                .card_primary_name =
+                                                this.value;
+
+
+                                        renderNavigation();
+
+                                }
+                        );
+
+                }
+
+
+
+                /*
+                 * Render fact fields
+                 */
+
+                function renderFactFields() {
+
+                        const container =
+                                document.getElementById(
+                                        "factsContainer"
+                                );
+
+
+                        const card =
+                                cards[currentCard];
+
+
+                        container.innerHTML = "";
+
+
+                        for (
+                                let i = 1;
+                                i <= MAX_FACTS;
+                                i++
+                        ) {
+
+                                const field =
+                                        document.createElement(
+                                                "div"
+                                        );
+
+
+                                field.className =
+                                        "fact-field";
+
+
+                                field.innerHTML = `
+
+            <label>
+                Fact ${i}
+            </label>
+
+
+            <input
+                type="text"
+                class="card-fact"
+                data-fact="${i}"
+                maxlength="${MAX_FACT_CHARS}"
+            >
+
+
+            <div class="char-count">
+
+                <span
+                    class="current-count"
+                >
+                    0
+                </span>
+
+                / ${MAX_FACT_CHARS}
+
+            </div>
+
+        `;
+
+
+                                container.appendChild(
+                                        field
+                                );
+
+
+                                const input =
+                                        field.querySelector(
+                                                ".card-fact"
+                                        );
+
+
+                                input.value =
+                                        card[
+                                        `card_facts${i}`
+                                        ] || "";
+
+
+                                updateCounter(input);
+
+
+                                /*
+                                 * Input event
+                                 */
+
+                                input.addEventListener(
+                                        "input",
+                                        function () {
+
+                                                card[
+                                                        `card_facts${i}`
+                                                ] =
+                                                        this.value;
+
+
+                                                updateCounter(
+                                                        this
+                                                );
+
+                                        }
+                                );
+
+                        }
+
+                }
+
+
+
+                /*
+                 * Get selected suite
+                 */
+
+                function getSelectedSuite(card) {
+
+                        if (
+                                card.organisms === "inline"
+                        ) {
+
+                                return "organisms";
+
+                        }
+
+
+                        if (
+                                card.dynamics === "inline"
+                        ) {
+
+                                return "dynamics";
+
+                        }
+
+
+                        if (
+                                card.foundations === "inline"
+                        ) {
+
+                                return "foundations";
+
+                        }
+
+
+                        if (
+                                card.resources === "inline"
+                        ) {
+
+                                return "resources";
+
+                        }
+
+
+                        return "";
+
+                }
+
+
+
+                /*
+                 * Save current card
+                 */
+
+                function saveCurrentCard() {
+
+                        const card =
+                                cards[currentCard];
+
+
+                        const suite =
+                                document.getElementById(
+                                        "suiteDisplay"
+                                );
+
+
+                        /*
+                         * The editor may not exist
+                         * during initialization.
+                         */
+
+                        if (!suite) {
+                                return;
+                        }
+
+
+                        /*
+                         * Suite values
+                         */
+
+                        card.organisms =
+                                suite.value === "organisms"
+                                        ? "inline"
+                                        : "none";
+
+
+                        card.dynamics =
+                                suite.value === "dynamics"
+                                        ? "inline"
+                                        : "none";
+
+
+                        card.foundations =
+                                suite.value === "foundations"
+                                        ? "inline"
+                                        : "none";
+
+
+                        card.resources =
+                                suite.value === "resources"
+                                        ? "inline"
+                                        : "none";
+
+
+                        /*
+                         * Card fields
+                         */
+
+                        card.card_rank =
+                                document.getElementById(
+                                        "cardRank"
+                                ).value;
+
+
+                        card.card_rairity =
+                                document.getElementById(
+                                        "cardRarity"
+                                ).value;
+
+
+                        card.card_year =
+                                document.getElementById(
+                                        "cardYear"
+                                ).value;
+
+
+                        card.card_primary_name =
+                                document.getElementById(
+                                        "primaryName"
+                                ).value;
+
+
+                        card.card_secondary_name =
+                                document.getElementById(
+                                        "secondaryName"
+                                ).value;
+
+
+                        card.card_expantion =
+                                document.getElementById(
+                                        "cardExpansion"
+                                ).value;
+
+
+                        card.card_artist_name =
+                                document.getElementById(
+                                        "cardArtist"
+                                ).value;
+
+
+                        /*
+                         * Paragraph
+                         */
+
+                        card.fact_paragraph =
+                                document.getElementById(
+                                        "factParagraph"
+                                ).value;
+
+
+                        /*
+                         * Facts
+                         */
+
+                        document
+                                .querySelectorAll(
+                                        ".card-fact"
+                                )
+                                .forEach(
+                                        input => {
+
+                                                const number =
+                                                        input.dataset.fact;
+
+
+                                                card[
+                                                        `card_facts${number}`
+                                                ] =
+                                                        input.value;
+
+                                        }
+                                );
+
+                }
+
+
+
+                /*
+                 * Word-wrap paragraph
+                 */
+
+                function wrapParagraphIntoFacts() {
+
+                        const card =
+                                cards[currentCard];
+
+
+                        const paragraph =
+                                document.getElementById(
+                                        "factParagraph"
+                                ).value
+                                        .trim();
+
+
+                        const status =
+                                document.getElementById(
+                                        "wrapStatus"
+                                );
+
+
+                        card.fact_paragraph =
+                                paragraph;
+
+
+                        if (!paragraph) {
+
+                                status.textContent =
+                                        "Paste some text first.";
+
+                                return;
+
+                        }
+
+
+                        /*
+                         * Normalize whitespace
+                         */
+
+                        const words =
+                                paragraph
+                                        .replace(/\s+/g, " ")
+                                        .split(" ")
+                                        .filter(
+                                                word => word.length > 0
+                                        );
+
+
+                        const lines = [];
+
+                        let currentLine = "";
+
+
+
+                        /*
+                         * Build lines.
+                         */
+
+                        words.forEach(
+                                word => {
+
+                                        /*
+                                         * If a single word is
+                                         * longer than 38 characters,
+                                         * split it.
+                                         */
+
+                                        if (
+                                                word.length >
+                                                MAX_FACT_CHARS
+                                        ) {
+
+                                                if (currentLine) {
+
+                                                        lines.push(
+                                                                currentLine
+                                                        );
+
+                                                        currentLine = "";
+
+                                                }
+
+
+                                                let remaining =
+                                                        word;
+
+
+                                                while (
+                                                        remaining.length >
+                                                        MAX_FACT_CHARS
+                                                ) {
+
+                                                        lines.push(
+                                                                remaining.substring(
+                                                                        0,
+                                                                        MAX_FACT_CHARS
+                                                                )
+                                                        );
+
+
+                                                        remaining =
+                                                                remaining.substring(
+                                                                        MAX_FACT_CHARS
+                                                                );
+
+                                                }
+
+
+                                                currentLine =
+                                                        remaining;
+
+
+                                                return;
+
+                                        }
+
+
+
+                                        /*
+                                         * Try the next word.
+                                         */
+
+                                        const testLine =
+                                                currentLine
+                                                        ? `${currentLine} ${word}`
+                                                        : word;
+
+
+                                        if (
+                                                testLine.length <=
+                                                MAX_FACT_CHARS
+                                        ) {
+
+                                                currentLine =
+                                                        testLine;
+
+                                        } else {
+
+                                                if (currentLine) {
+
+                                                        lines.push(
+                                                                currentLine
+                                                        );
+
+                                                }
+
+
+                                                currentLine =
+                                                        word;
+
+                                        }
+
+                                }
+                        );
+
+
+
+                        /*
+                         * Final line
+                         */
+
+                        if (currentLine) {
+
+                                lines.push(
+                                        currentLine
+                                );
+
+                        }
+
+
+
+                        /*
+                         * Put lines into facts.
+                         */
+
+                        for (
+                                let i = 1;
+                                i <= MAX_FACTS;
+                                i++
+                        ) {
+
+                                card[
+                                        `card_facts${i}`
+                                ] =
+                                        lines[i - 1] || "";
+
+                        }
+
+
+
+                        /*
+                         * Status
+                         */
+
+                        if (
+                                lines.length > MAX_FACTS
+                        ) {
+
+                                status.textContent =
+                                        `Wrapped into ${lines.length} lines. ` +
+                                        `Only the first ${MAX_FACTS} lines ` +
+                                        `fit on the card.`;
+
+                        } else {
+
+                                status.textContent =
+                                        `Wrapped into ${lines.length} lines.`;
+
+                        }
+
+                }
+
+
+
+                /*
+                 * Update character counter
+                 */
+
+                function updateCounter(input) {
+
+                        const counter =
+                                input.parentElement
+                                        .querySelector(
+                                                ".current-count"
+                                        );
+
+
+                        const container =
+                                input.parentElement
+                                        .querySelector(
+                                                ".char-count"
+                                        );
+
+
+                        if (!counter) {
+                                return;
+                        }
+
+
+                        counter.textContent =
+                                input.value.length;
+
+
+                        if (
+                                input.value.length >=
+                                MAX_FACT_CHARS
+                        ) {
+
+                                container.classList.add(
+                                        "limit"
+                                );
+
+                        } else {
+
+                                container.classList.remove(
+                                        "limit"
+                                );
+
+                        }
+
+                }
+
+
+
+                /*
+                 * Previous card
+                 */
+
+                document.getElementById(
+                        "previousCard"
+                ).addEventListener(
+                        "click",
+                        function () {
+
+                                saveCurrentCard();
+
+
+                                if (
+                                        currentCard > 0
+                                ) {
+
+                                        currentCard--;
+
+                                        renderEditor();
+
+                                        renderNavigation();
+
+                                }
+
+                        }
+                );
+
+
+
+                /*
+                 * Next card
+                 */
+
+                document.getElementById(
+                        "nextCard"
+                ).addEventListener(
+                        "click",
+                        function () {
+
+                                saveCurrentCard();
+
+
+                                if (
+                                        currentCard <
+                                        TOTAL_CARDS - 1
+                                ) {
+
+                                        currentCard++;
+
+                                        renderEditor();
+
+                                        renderNavigation();
+
+                                }
+
+                        }
+                );
+
+
+
+                /*
+                 * Create JSON
+                 */
+
+                document.getElementById(
+                        "createJson"
+                ).addEventListener(
+                        "click",
+                        function () {
+
+                                saveCurrentCard();
+
+                                createJSON();
+
+                        }
+                );
+
+
+
+                /*
+                 * Create JSON
+                 */
+
+                function createJSON() {
+
+                        const output =
+                                cards.map(
+                                        card => {
+
+                                                const data = {
+
+                                                        organisms:
+                                                                card.organisms,
+
+                                                        dynamics:
+                                                                card.dynamics,
+
+                                                        foundations:
+                                                                card.foundations,
+
+                                                        resources:
+                                                                card.resources,
+
+                                                        card_rank:
+                                                                card.card_rank,
+
+                                                        card_rairity:
+                                                                card.card_rairity,
+
+                                                        card_year:
+                                                                card.card_year,
+
+                                                        card_primary_name:
+                                                                card.card_primary_name,
+
+                                                        card_secondary_name:
+                                                                card.card_secondary_name,
+
+                                                        card_expantion:
+                                                                card.card_expantion,
+
+                                                        card_artist_name:
+                                                                card.card_artist_name
+
+                                                };
+
+
+                                                /*
+                                                 * Facts 1-10
+                                                 */
+
+                                                for (
+                                                        let i = 1;
+                                                        i <= MAX_FACTS;
+                                                        i++
+                                                ) {
+
+                                                        data[
+                                                                `card_facts${i}`
+                                                        ] =
+                                                                card[
+                                                                `card_facts${i}`
+                                                                ] || "";
+
+                                                }
+
+
+                                                return data;
+
+                                        }
+                                );
+
+
+                        const json =
+                                JSON.stringify(
+                                        output,
+                                        null,
+                                        2
+                                );
+
+
+                        document.getElementById(
+                                "jsonOutput"
+                        ).textContent =
+                                json;
+
+
+                        document.getElementById(
+                                "jsonSection"
+                        ).style.display =
+                                "block";
+
+                }
+
+
+
+                /*
+                 * Copy JSON
+                 */
+
+                document.getElementById(
+                        "copyJson"
+                ).addEventListener(
+                        "click",
+                        async function () {
+
+                                saveCurrentCard();
+
+                                createJSON();
+
+
+                                const json =
+                                        document.getElementById(
+                                                "jsonOutput"
+                                        ).textContent;
+
+
+                                try {
+
+                                        await navigator.clipboard
+                                                .writeText(json);
+
+
+                                        this.textContent =
+                                                "JSON Copied!";
+
+
+                                        setTimeout(
+                                                () => {
+
+                                                        this.textContent =
+                                                                "Copy JSON";
+
+                                                },
+                                                1500
+                                        );
+
+
+                                } catch (error) {
+
+                                        alert(
+                                                "Unable to copy JSON."
+                                        );
+
+                                }
+
+                        }
+                );
+
+
+
+                /*
+                 * Escape HTML
+                 */
+
+                function escapeHTML(value) {
+
+                        return String(value || "")
+                                .replace(
+                                        /&/g,
+                                        "&amp;"
+                                )
+                                .replace(
+                                        /</g,
+                                        "&lt;"
+                                )
+                                .replace(
+                                        />/g,
+                                        "&gt;"
+                                )
+                                .replace(
+                                        /"/g,
+                                        "&quot;"
+                                )
+                                .replace(
+                                        /'/g,
+                                        "&#039;"
+                                );
+
+                }
+
+
+
+                /*
+                 * Initial display
+                 */
+
+                renderEditor();
+
+                renderNavigation();
+
+
+        </script>
+
+
+</body>
+
+</html>
