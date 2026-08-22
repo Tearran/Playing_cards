@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>SVG Card Deck</title>
+
+
+        <style>
+                body {
+                        margin: 0;
+                        padding: 20px;
+                        background: #222;
+                        font-family: Arial, sans-serif;
+                }
+
+
+                #controls {
+                        display: flex;
+                        justify-content: center;
+                        gap: 10px;
+                        margin-bottom: 25px;
+                        flex-wrap: wrap;
+                }
+
+
+                button {
+                        padding: 10px 18px;
+                        border: none;
+                        border-radius: 6px;
+                        cursor: pointer;
+                        font-size: 14px;
+                }
+
+
+                #cardContainer {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 20px;
+                        justify-content: center;
+                        align-items: flex-start;
+                }
+
+
+                .card-wrapper {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        gap: 8px;
+                }
+
+
+                .card-svg {
+                        width: 240px;
+                        height: 336px;
+                        flex: 0 0 240px;
+                }
+
+
+                .card-svg svg {
+                        display: block;
+                        width: 240px;
+                        height: 336px;
+                }
+
+
+                .download-card {
+                        width: 120px;
+                        padding: 7px 10px;
+                        font-size: 12px;
+                }
+
+
+                #status {
+                        color: white;
+                        text-align: center;
+                        margin-bottom: 15px;
+                }
+        </style>
+
+</head>
+
+
+<body>
+
+
+        <div id="controls">
+
+                <button type="button" id="downloadAll">Download All Cards</button>
+
+        </div>
+
+
+        <div id="status"></div>
+
+
+        <div id="cardContainer"></div>
+
+
+        <script>
+
+
+                const CARD_TEMPLATE = "card-template.svg";
+                const CARD_DATA = "cards.json";
+
+
+                /*
+                 * Finished cards are stored here
+                 * so they can be downloaded later.
+                 */
+
+                const renderedCards = [];
+
+
+
+                /*
+                 * Load template and JSON
+                 */
+
+                async function loadCards() {
+
+                        try {
+
+                                const [
+                                        svgResponse,
+                                        jsonResponse
+                                ] = await Promise.all([
+
+                                        fetch(CARD_TEMPLATE),
+                                        fetch(CARD_DATA)
+
+                                ]);
+
+
+                                if (!svgResponse.ok) {
+
+                                        throw new Error(
+                                                "Unable to load card-template.svg"
+                                        );
+
+                                }
+
+
+                                if (!jsonResponse.ok) {
+
+                                        throw new Error(
+                                                "Unable to load cards.json"
+                                        );
+
+                                }
+
+
+                                const svgText =
+                                        await svgResponse.text();
+
+
+                                const cards =
+                                        await jsonResponse.json();
+
+
+                                displayCards(
+                                        svgText,
+                                        cards
+                                );
+
+
+                        } catch (error) {
+
+                                console.error(error);
+
+
+                                document.getElementById(
+                                        "status"
+                                ).textContent =
+                                        error.message;
+
+                        }
+
+                }
+
+
+
+                /*
+                 * Display all cards
+                 */
+
+                function displayCards(
+                        svgText,
+                        cards
+                ) {
+
+                        const container =
+                                document.getElementById(
+                                        "cardContainer"
+                                );
+
+
+                        container.innerHTML = "";
+
+                        renderedCards.length = 0;
+
+
+                        cards.forEach(
+                                (card, index) => {
+
+                                        const svg =
+                                                createCardSVG(
+                                                        svgText,
+                                                        card
+                                                );
+
+
+                                        /*
+                                         * Save finished card
+                                         */
+
+                                        const renderedCard = {
+
+                                                svg: svg,
+
+                                                card: card,
+
+                                                index: index + 1
+
+                                        };
+
+
+                                        renderedCards.push(
+                                                renderedCard
+                                        );
+
+
+                                        /*
+                                         * Wrapper
+                                         */
+
+                                        const wrapper =
+                                                document.createElement(
+                                                        "div"
+                                                );
+
+
+                                        wrapper.className =
+                                                "card-wrapper";
+
+
+                                        /*
+                                         * SVG display
+                                         */
+
+                                        const displaySVG =
+                                                document.importNode(
+                                                        svg,
+                                                        true
+                                                );
+
+
+                                        const svgContainer =
+                                                document.createElement(
+                                                        "div"
+                                                );
+
+
+                                        svgContainer.className =
+                                                "card-svg";
+
+
+                                        svgContainer.appendChild(
+                                                displaySVG
+                                        );
+
+
+                                        wrapper.appendChild(
+                                                svgContainer
+                                        );
+
+
+                                        /*
+                                         * Individual download button
+                                         */
+
+                                        const downloadButton =
+                                                document.createElement(
+                                                        "button"
+                                                );
+
+
+                                        downloadButton.type =
+                                                "button";
+
+
+                                        downloadButton.className =
+                                                "download-card";
+
+
+                                        downloadButton.textContent =
+                                                "Download SVG";
+
+
+                                        downloadButton.addEventListener(
+                                                "click",
+                                                function () {
+
+                                                        downloadCard(
+                                                                renderedCard
+                                                        );
+
+                                                }
+                                        );
+
+
+                                        wrapper.appendChild(
+                                                downloadButton
+                                        );
+
+
+                                        container.appendChild(
+                                                wrapper
+                                        );
+
+                                }
+                        );
+
+
+                        document.getElementById(
+                                "status"
+                        ).textContent =
+                                `${cards.length} card(s) loaded.`;
+
+                }
+
+
+
+                /*
+                 * Create finished SVG card
+                 */
+
+                function createCardSVG(
+                        svgText,
+                        card
+                ) {
+
+                        const parser =
+                                new DOMParser();
+
+
+                        const svgDocument =
+                                parser.parseFromString(
+                                        svgText,
+                                        "image/svg+xml"
+                                );
+
+
+                        let svg =
+                                svgDocument.documentElement;
+
+
+                        /*
+                         * Validate first parse
+                         */
+
+                        if (
+                                svg.nodeName === "parsererror"
+                        ) {
+
+                                console.error(
+                                        "SVG parse error:",
+                                        svg.textContent
+                                );
+
+                                throw new Error(
+                                        "Failed to parse SVG template"
+                                );
+
+                        }
+
+
+                        /*
+                         * Replace template values
+                         */
+
+                        svg =
+                                replaceTemplateValues(
+                                        svg,
+                                        card
+                                );
+
+
+                        /*
+                         * Suite visibility
+                         */
+
+                        setDisplay(
+                                svg,
+                                "organisms",
+                                card.organisms
+                        );
+
+
+                        setDisplay(
+                                svg,
+                                "dynamics",
+                                card.dynamics
+                        );
+
+
+                        setDisplay(
+                                svg,
+                                "foundations",
+                                card.foundations
+                        );
+
+
+                        setDisplay(
+                                svg,
+                                "resources",
+                                card.resources
+                        );
+
+
+                        return svg;
+
+                }
+
+
+
+                /*
+                 * Replace SVG template values
+                 *
+                 * IMPORTANT:
+                 *
+                 * Year uses:
+                 *
+                 * {values.year}
+                 *
+                 * The other fields use:
+                 *
+                 * ${values....}
+                 */
+
+                function replaceTemplateValues(
+                        svg,
+                        card
+                ) {
+
+                        const replacements = {
+
+
+                                /*
+                                 * Rank
+                                 */
+
+                                "${values.rank}":
+                                        card.card_rank || "",
+
+
+                                /*
+                                 * Rarity
+                                 */
+
+                                "${values.rarity}":
+                                        card.card_rairity || "",
+
+
+                                /*
+                                 * YEAR
+                                 *
+                                 * Your SVG uses:
+                                 * {values.year}
+                                 */
+
+                                "{values.year}":
+                                        card.card_year || "",
+
+
+                                /*
+                                 * Facts
+                                 */
+
+                                "${values.line_1}":
+                                        card.card_facts1 || "",
+
+                                "${values.line_2}":
+                                        card.card_facts2 || "",
+
+                                "${values.line_3}":
+                                        card.card_facts3 || "",
+
+                                "${values.line_4}":
+                                        card.card_facts4 || "",
+
+                                "${values.line_5}":
+                                        card.card_facts5 || "",
+
+                                "${values.line_6}":
+                                        card.card_facts6 || "",
+
+                                "${values.line_7}":
+                                        card.card_facts7 || "",
+
+                                "${values.line_8}":
+                                        card.card_facts8 || "",
+
+                                "${values.line_9}":
+                                        card.card_facts9 || "",
+
+                                "${values.line_10}":
+                                        card.card_facts10 || "",
+
+
+                                /*
+                                 * Primary name
+                                 */
+
+                                "${values.primary_name}":
+                                        card.card_primary_name || "",
+
+
+                                /*
+                                 * Secondary name
+                                 */
+
+                                "${values.card_secondary_name}":
+                                        card.card_secondary_name || "",
+
+
+                                /*
+                                 * Expansion
+                                 */
+
+                                "${values.expantion_name}":
+                                        card.card_expantion || "",
+
+
+                                /*
+                                 * Artist
+                                 */
+
+                                "${values.illistator_name}":
+                                        card.card_artist_name || ""
+
+                        };
+
+
+                        /*
+                         * Convert SVG to text
+                         */
+
+                        let svgHTML =
+                                new XMLSerializer()
+                                        .serializeToString(
+                                                svg
+                                        );
+
+
+                        /*
+                         * Replace placeholders
+                         */
+
+                        for (
+                                const [
+                                        placeholder,
+                                        value
+                                ]
+                                of Object.entries(
+                                        replacements
+                                )
+                        ) {
+
+                                svgHTML =
+                                        svgHTML
+                                                .split(
+                                                        placeholder
+                                                )
+                                                .join(
+                                                        escapeXML(value)
+                                                );
+
+                        }
+
+
+                        /*
+                         * Parse completed SVG
+                         */
+
+                        const newDocument =
+                                new DOMParser()
+                                        .parseFromString(
+                                                svgHTML,
+                                                "image/svg+xml"
+                                        );
+
+
+                        const finalSVG =
+                                newDocument.documentElement;
+
+
+                        /*
+                         * Validate parse after substitution
+                         */
+
+                        if (
+                                finalSVG.nodeName === "parsererror"
+                        ) {
+
+                                console.error(
+                                        "SVG parse error after substitution:",
+                                        finalSVG.textContent
+                                );
+
+                                throw new Error(
+                                        "Failed to parse SVG after template substitution"
+                                );
+
+                        }
+
+
+                        return finalSVG;
+
+                }
+
+
+
+                /*
+                 * Escape XML characters
+                 */
+
+                function escapeXML(value) {
+
+                        return String(value)
+
+                                .replace(
+                                        /&/g,
+                                        "&amp;"
+                                )
+
+                                .replace(
+                                        /</g,
+                                        "&lt;"
+                                )
+
+                                .replace(
+                                        />/g,
+                                        "&gt;"
+                                )
+
+                                .replace(
+                                        /"/g,
+                                        "&quot;"
+                                )
+
+                                .replace(
+                                        /'/g,
+                                        "&apos;"
+                                );
+
+                }
+
+
+
+                /*
+                 * Set SVG group display
+                 */
+
+                function setDisplay(
+                        svg,
+                        id,
+                        value
+                ) {
+
+                        const element =
+                                svg.querySelector(
+                                        `#${id}`
+                                );
+
+
+                        if (!element) {
+
+                                console.warn(
+                                        `SVG element not found: #${id}`
+                                );
+
+                                return;
+
+                        }
+
+
+                        if (value === "inline") {
+
+                                element.style.display =
+                                        "inline";
+
+                        } else {
+
+                                element.style.display =
+                                        "none";
+
+                        }
+
+                }
+
+
+
+                /*
+                 * Download individual SVG card
+                 */
+
+                function downloadCard(
+                        renderedCard
+                ) {
+
+                        const svgString =
+                                new XMLSerializer()
+                                        .serializeToString(
+                                                renderedCard.svg
+                                        );
+
+
+                        const blob =
+                                new Blob(
+                                        [svgString],
+                                        {
+                                                type: "image/svg+xml"
+                                        }
+                                );
+
+
+                        const url =
+                                URL.createObjectURL(
+                                        blob
+                                );
+
+
+                        const filename =
+                                createFilename(
+                                        renderedCard.card,
+                                        renderedCard.index
+                                );
+
+
+                        const link =
+                                document.createElement(
+                                        "a"
+                                );
+
+
+                        link.href =
+                                url;
+
+
+                        link.download =
+                                filename;
+
+
+                        document.body.appendChild(
+                                link
+                        );
+
+
+                        link.click();
+
+
+                        link.remove();
+
+
+                        URL.revokeObjectURL(
+                                url
+                        );
+
+                }
+
+
+
+                /*
+                 * Download entire deck
+                 */
+
+                function downloadAllCards() {
+
+                        if (
+                                renderedCards.length === 0
+                        ) {
+
+                                return;
+
+                        }
+
+
+                        /*
+                         * Download one card every
+                         * 250 milliseconds.
+                         */
+
+                        renderedCards.forEach(
+                                (card, index) => {
+
+                                        setTimeout(
+                                                function () {
+
+                                                        downloadCard(
+                                                                card
+                                                        );
+
+                                                },
+                                                index * 250
+                                        );
+
+                                }
+                        );
+
+                }
+
+
+
+                /*
+                 * Create filename
+                 */
+
+                function createFilename(
+                        card,
+                        index
+                ) {
+
+                        const rank =
+                                card.card_rank ||
+                                "card";
+
+
+                        const name =
+                                card.card_primary_name ||
+                                "";
+
+
+                        let filename =
+                                `${rank}_${name}`;
+
+
+                        /*
+                         * Remove invalid filename
+                         * characters.
+                         */
+
+                        filename =
+                                filename
+                                        .replace(
+                                                /[<>:"/\\|?*]/g,
+                                                ""
+                                        )
+                                        .replace(
+                                                /\s+/g,
+                                                "_"
+                                        );
+
+
+                        /*
+                         * No name
+                         */
+
+                        if (!name) {
+
+                                filename =
+                                        `card_${index}`;
+
+                        }
+
+
+                        return `${filename}.svg`;
+
+                }
+
+
+
+                /*
+                 * Download All button
+                 */
+
+                function initializeDownloadButton() {
+
+                        const downloadAllButton =
+                                document.getElementById(
+                                        "downloadAll"
+                                );
+
+                        if (downloadAllButton) {
+
+                                downloadAllButton.addEventListener(
+                                        "click",
+                                        downloadAllCards
+                                );
+
+                        }
+
+                }
+
+
+                initializeDownloadButton();
+
+
+
+                /*
+                 * Start application
+                 */
+
+                loadCards();
+
+
+        </script>
+
+
+</body>
+
+</html>
