@@ -682,7 +682,7 @@
 
         <div class="field">
 
-            <label>
+            <label for="suiteDisplay">
                 Suite Display
             </label>
 
@@ -734,7 +734,7 @@
 
             <div class="field">
 
-                <label>
+                <label for="cardRank">
                     Rank
                 </label>
 
@@ -781,7 +781,7 @@
 
             <div class="field">
 
-                <label>
+                <label for="cardRarity">
                     Rarity
                 </label>
 
@@ -821,7 +821,7 @@
 
         <div class="field">
 
-            <label>
+            <label for="cardYear">
                 Year
             </label>
 
@@ -845,7 +845,7 @@
 
         <div class="field">
 
-            <label>
+            <label for="primaryName">
                 Primary Name
             </label>
 
@@ -862,7 +862,7 @@
 
         <div class="field">
 
-            <label>
+            <label for="secondaryName">
                 Secondary Name
             </label>
 
@@ -896,6 +896,10 @@
 
             </div>
 
+
+            <label for="factParagraph">
+                Fact Paragraph
+            </label>
 
             <textarea
                 id="factParagraph"
@@ -956,7 +960,7 @@
 
             <div class="field">
 
-                <label>
+                <label for="cardExpansion">
                     Expansion
                 </label>
 
@@ -973,7 +977,7 @@
 
             <div class="field">
 
-                <label>
+                <label for="cardArtist">
                     Artist
                 </label>
 
@@ -1139,13 +1143,14 @@
 
                                 field.innerHTML = `
 
-            <label>
+            <label for="cardFact${i}">
                 Fact ${i}
             </label>
 
 
             <input
                 type="text"
+                id="cardFact${i}"
                 class="card-fact"
                 data-fact="${i}"
                 maxlength="${MAX_FACT_CHARS}"
@@ -1930,12 +1935,74 @@
 
 
                 /*
+                 * Load existing cards from cards.json
+                 */
+
+                async function loadExistingCards() {
+
+                        try {
+
+                                const response =
+                                        await fetch("cards.json");
+
+                                if (response.ok) {
+
+                                        const existingCards =
+                                                await response.json();
+
+                                        /*
+                                         * Merge fetched cards into the cards array
+                                         * while retaining empty card defaults
+                                         */
+
+                                        existingCards.forEach(
+                                                (existingCard, index) => {
+
+                                                        if (
+                                                                index < cards.length
+                                                        ) {
+
+                                                                cards[index] = {
+                                                                        ...cards[index],
+                                                                        ...existingCard
+                                                                };
+
+                                                        }
+
+                                                }
+                                        );
+
+                                }
+
+                        } catch (error) {
+
+                                console.warn(
+                                        "Could not load cards.json:",
+                                        error
+                                );
+
+                        }
+
+                }
+
+
+
+                /*
                  * Initial display
                  */
 
-                renderEditor();
+                async function initializeApp() {
 
-                renderNavigation();
+                        await loadExistingCards();
+
+                        renderEditor();
+
+                        renderNavigation();
+
+                }
+
+
+                initializeApp();
 
 
         </script>
