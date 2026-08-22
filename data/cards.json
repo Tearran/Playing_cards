@@ -64,7 +64,7 @@
         },
         {
                 "suite": "organisms",
-                "card_illustration": "misc/desert_cottontail.svg",
+                "card_illustration": "assets/svg/desert_cottontail.svg",
                 "card_rank": "4",
                 "card_rairity": "C",
                 "card_year": "2026",
@@ -85,7 +85,7 @@
         },
         {
                 "suite": "organisms",
-                "card_illustration": "misc/desert_coyote.svg",
+                "card_illustration": "assets/svg/desert coyote.svg",
                 "card_rank": "5",
                 "card_rairity": "C",
                 "card_year": "2026",
@@ -106,7 +106,7 @@
         },
         {
                 "suite": "organisms",
-                "card_illustration": "misc/desert_iguana.svg",
+                "card_illustration": "assets/svg/desert_iguana.svg",
                 "card_rank": "6",
                 "card_rairity": "C",
                 "card_year": "2026",
@@ -610,7 +610,7 @@
         },
         {
                 "suite": "dynamics",
-                "card_illustration": "misc/desert_frost.svg",
+                "card_illustration": "assets/svg/desert_frost.svg",
                 "card_rank": "4",
                 "card_rairity": "U",
                 "card_year": "2026",

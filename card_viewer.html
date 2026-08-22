@@ -176,7 +176,7 @@
                 /*
                  * Display cards
                  */
-                function displayCards(
+                async function displayCards(
                         svgText,
                         cards
                 ) {
@@ -193,8 +193,55 @@
                         renderedCards.length = 0;
 
 
-                        cards.forEach(
-                                (card, index) => {
+                        for (
+                                let index = 0;
+                                index < cards.length;
+                                index++
+                        ) {
+
+                                const card =
+                                        cards[index];
+
+
+                                let illustrationDocument =
+                                        null;
+
+
+                                if (card.card_illustration) {
+
+                                        try {
+
+                                                illustrationDocument =
+                                                        await loadIllustrationSVG(
+                                                                card.card_illustration
+                                                        );
+
+                                        } catch (error) {
+
+                                                const cardName =
+                                                        card.card_primary_name ||
+                                                        card.card_rank ||
+                                                        `card ${index + 1}`;
+
+
+                                                const message =
+                                                        `Illustration load failed for ${cardName} (${card.card_illustration})`;
+
+
+                                                console.warn(
+                                                        message,
+                                                        error
+                                                );
+
+
+                                                document.getElementById(
+                                                        "status"
+                                                ).textContent =
+                                                        message;
+
+                                        }
+
+                                }
 
 
                                         /*
@@ -203,7 +250,8 @@
                                         const svg =
                                                 createCardSVG(
                                                         svgText,
-                                                        card
+                                                        card,
+                                                        illustrationDocument
                                                 );
 
 
@@ -314,8 +362,7 @@
                                                 wrapper
                                         );
 
-                                }
-                        );
+                        }
 
 
                         document.getElementById(
@@ -326,13 +373,68 @@
                 }
 
 
+                async function loadIllustrationSVG(
+                        illustrationPath
+                ) {
+
+                        const response =
+                                await fetch(
+                                        illustrationPath
+                                );
+
+
+                        if (!response.ok) {
+
+                                throw new Error(
+                                        `HTTP ${response.status}`
+                                );
+
+                        }
+
+
+                        const svgText =
+                                await response.text();
+
+
+                        const parsedDocument =
+                                new DOMParser()
+                                        .parseFromString(
+                                                svgText,
+                                                "image/svg+xml"
+                                        );
+
+
+                        const parserError =
+                                parsedDocument.querySelector(
+                                        "parsererror"
+                                );
+
+
+                        if (
+                                parserError ||
+                                parsedDocument.documentElement.nodeName === "parsererror"
+                        ) {
+
+                                throw new Error(
+                                        "Invalid illustration SVG"
+                                );
+
+                        }
+
+
+                        return parsedDocument;
+
+                }
+
+
 
                 /*
                  * Create finished SVG card
                  */
                 function createCardSVG(
                         svgText,
-                        card
+                        card,
+                        illustrationDocument = null
                 ) {
 
                         const parser =
@@ -370,7 +472,8 @@
                         svg =
                                 replaceTemplateValues(
                                         svg,
-                                        card
+                                        card,
+                                        illustrationDocument
                                 );
 
 
@@ -469,7 +572,8 @@
                  */
                 function replaceTemplateValues(
                         svg,
-                        card
+                        card,
+                        illustrationDocument
                 ) {
 
                         const replacements = {
@@ -644,79 +748,112 @@
                         }
 
 
-                        const cardIllustration =
-                                card.card_illustration;
+                        if (illustrationDocument) {
 
-
-                        if (cardIllustration) {
-
-                                const artworkArea =
-                                        finalSVG
-                                                .querySelector(
-                                                        "#card_art"
-                                                );
-
-
-                                if (artworkArea) {
-
-                                        const svgImage =
-                                                finalSVG
-                                                        .ownerDocument
-                                                        .createElementNS(
-                                                                "http://www.w3.org/2000/svg",
-                                                                "image"
-                                                        );
-
-
-                                        const resolvedHref =
-                                                new URL(
-                                                        cardIllustration,
-                                                        document.baseURI
-                                                ).href;
-
-
-                                        svgImage.setAttribute(
-                                                "href",
-                                                resolvedHref
-                                        );
-
-                                        svgImage.setAttribute(
-                                                "x",
-                                                artworkArea
-                                                        .getAttribute("x") || ""
-                                        );
-
-                                        svgImage.setAttribute(
-                                                "y",
-                                                artworkArea
-                                                        .getAttribute("y") || ""
-                                        );
-
-                                        svgImage.setAttribute(
-                                                "width",
-                                                artworkArea
-                                                        .getAttribute("width") || ""
-                                        );
-
-                                        svgImage.setAttribute(
-                                                "height",
-                                                artworkArea
-                                                        .getAttribute("height") || ""
-                                        );
-
-
-                                        artworkArea
-                                                .insertAdjacentElement(
-                                                        "afterend",
-                                                        svgImage
-                                                );
-
-                                }
+                                embedIllustrationInCardArt(
+                                        finalSVG,
+                                        illustrationDocument
+                                );
 
                         }
 
 
                         return finalSVG;
+
+                }
+
+
+                function embedIllustrationInCardArt(
+                        finalSVG,
+                        illustrationDocument
+                ) {
+
+                        const artworkArea =
+                                finalSVG
+                                        .querySelector(
+                                                "#card_art"
+                                        );
+
+
+                        if (!artworkArea) {
+
+                                return;
+
+                        }
+
+
+                        artworkArea.replaceChildren();
+
+
+                        const embeddedSVG =
+                                finalSVG
+                                        .ownerDocument
+                                        .createElementNS(
+                                                "http://www.w3.org/2000/svg",
+                                                "svg"
+                                        );
+
+
+                        embeddedSVG.setAttribute(
+                                "x",
+                                artworkArea.getAttribute("x") || "0"
+                        );
+
+                        embeddedSVG.setAttribute(
+                                "y",
+                                artworkArea.getAttribute("y") || "0"
+                        );
+
+                        embeddedSVG.setAttribute(
+                                "width",
+                                artworkArea.getAttribute("width") || "100%"
+                        );
+
+                        embeddedSVG.setAttribute(
+                                "height",
+                                artworkArea.getAttribute("height") || "100%"
+                        );
+
+
+                        const sourceSVG =
+                                illustrationDocument.documentElement;
+
+
+                        if (sourceSVG.hasAttribute("viewBox")) {
+
+                                embeddedSVG.setAttribute(
+                                        "viewBox",
+                                        sourceSVG.getAttribute("viewBox")
+                                );
+
+                        }
+
+
+                        embeddedSVG.setAttribute(
+                                "preserveAspectRatio",
+                                sourceSVG.getAttribute("preserveAspectRatio") || "xMidYMid meet"
+                        );
+
+
+                        Array.from(sourceSVG.childNodes).forEach(
+                                function (node) {
+
+                                        embeddedSVG.appendChild(
+                                                finalSVG
+                                                        .ownerDocument
+                                                        .importNode(
+                                                                node,
+                                                                true
+                                                        )
+                                        );
+
+                                }
+                        );
+
+
+                        artworkArea.appendChild(
+                                embeddedSVG
+                        );
 
                 }
 
